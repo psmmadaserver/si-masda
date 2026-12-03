@@ -4955,7 +4955,7 @@
     tbody.innerHTML = html;
   }
   function filterSiswaByKelas() { renderTableSiswa(globalMasterData.siswa || []); }
-  function escapeHtml(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  // escapeHtml sudah didefinisikan pada bagian awal sistem utama.
 
   function openModalSiswa() {
     document.getElementById('msOldNisn').value = '';
@@ -7299,22 +7299,49 @@
     if(!izin&&leave){var out=document.getElementById('guruLeaveResult');if(out)out.textContent='';}
   }
   function stopGuruQrScanner(){
-    var scanner=guruQrScannerInstance; if(!scanner)return Promise.resolve();
+    var scanner=guruQrScannerInstance;
     guruQrScannerInstance=null;
-    return Promise.resolve().then(function(){return scanner.stop().catch(function(){});}).then(function(){try{scanner.clear();}catch(e){}}).finally(function(){guruQrStarting=false;});
+    if(!scanner){guruQrStarting=false;return Promise.resolve();}
+    return Promise.resolve().then(function(){
+      return scanner.stop();
+    }).catch(function(){}).then(function(){try{scanner.clear();}catch(e){}}).finally(function(){guruQrStarting=false;});
   }
-  function startGuruQrScanner(){
+  async function startGuruQrScanner(){
     if(guruQrBusy||guruQrStarting)return;
-    if(!window.Html5Qrcode){setGuruQrStatus('Library pemindai QR belum tersedia. Muat ulang aplikasi.','error');return;}
-    var target=document.getElementById('guruQrReader'); if(!target){setGuruQrStatus('Area kamera tidak ditemukan. Muat ulang menu Absensi QR Guru.','error');return;}
-    guruQrStarting=true;setGuruQrStatus('Menyiapkan kamera…');
-    stopGuruQrScanner().then(function(){
-      var scanner=new Html5Qrcode('guruQrReader');guruQrScannerInstance=scanner;
-      return scanner.start({facingMode:'environment'},{fps:10,qrbox:function(w,h){var side=Math.floor(Math.min(w,h)*0.72);return {width:side,height:side};},aspectRatio:1.0},function(decoded){
-        if(guruQrBusy)return;guruQrBusy=true;setGuruQrStatus('QR terbaca. Memproses absensi dan lokasi GPS…');
+    if(typeof Html5Qrcode==='undefined'){setGuruQrStatus('Library pemindai QR belum tersedia. Periksa koneksi internet lalu muat ulang aplikasi.','error');return;}
+    var target=document.getElementById('guruQrReader');
+    if(!target){setGuruQrStatus('Area kamera tidak ditemukan. Muat ulang menu Absensi QR Guru.','error');return;}
+    if(!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      setGuruQrStatus('Kamera memerlukan HTTPS dan izin kamera browser. Buka aplikasi melalui alamat HTTPS langsung.','error');return;
+    }
+    guruQrStarting=true;setGuruQrStatus('Meminta izin dan menyiapkan kamera…');
+    try{
+      await stopGuruQrScanner();
+      target.innerHTML='';
+      // Meminta izin lebih dahulu agar daftar kamera memuat label perangkat.
+      var permissionStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
+      permissionStream.getTracks().forEach(function(track){track.stop();});
+      var cameras=await Html5Qrcode.getCameras();
+      if(!cameras||!cameras.length)throw new Error('Browser tidak menemukan kamera. Tutup aplikasi lain yang sedang memakai kamera.');
+      var camera=cameras.find(function(item){return /back|rear|environment|belakang/i.test(item.label||'');})||cameras[cameras.length-1];
+      var formats=typeof Html5QrcodeSupportedFormats!=='undefined' ? [Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.CODE_93,Html5QrcodeSupportedFormats.CODABAR,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.ITF].filter(function(value){return typeof value==='number';}) : [];
+      var scanner;
+      try{scanner=formats.length?new Html5Qrcode('guruQrReader',{formatsToSupport:formats,verbose:false}):new Html5Qrcode('guruQrReader');}
+      catch(initError){scanner=new Html5Qrcode('guruQrReader');}
+      guruQrScannerInstance=scanner;
+      await scanner.start(camera.id,{fps:12,qrbox:function(w,h){var side=Math.floor(Math.min(w,h)*.72);return {width:side,height:side};},aspectRatio:1.0,disableFlip:false},function(decoded){
+        if(guruQrBusy)return;
+        guruQrBusy=true;setGuruQrStatus('QR terbaca. Memproses absensi dan lokasi GPS…');
         stopGuruQrScanner().then(function(){submitGuruQrAttendance(decoded);});
-      },function(){}).then(function(){guruQrStarting=false;setGuruQrStatus('Kamera aktif. Arahkan QR pada kartu guru ke kotak pemindai.');}).catch(function(err){guruQrStarting=false;guruQrScannerInstance=null;try{scanner.clear();}catch(e){}setGuruQrStatus('Kamera tidak dapat dibuka: '+(err&&err.message?err.message:err),'error');});
-    });
+      });
+      guruQrStarting=false;setGuruQrStatus('Kamera aktif. Arahkan QR/barcode pada kartu guru ke kotak pemindai.');
+    }catch(err){
+      var scannerOnError=guruQrScannerInstance;guruQrScannerInstance=null;
+      if(scannerOnError){try{await scannerOnError.stop();}catch(e){}try{scannerOnError.clear();}catch(e){}}
+      guruQrStarting=false;
+      var detail=err&&err.message?err.message:String(err||'Kesalahan tidak diketahui');
+      setGuruQrStatus('Kamera tidak dapat dibuka: '+detail+'. Periksa izin kamera browser dan pastikan kamera tidak sedang digunakan aplikasi lain.','error');
+    }
   }
   function submitGuruQrAttendance(qrToken){
     setGuruQrStatus('Memeriksa QR dan mengambil lokasi GPS…');
@@ -7748,62 +7775,6 @@
   }
   if (installButton && isStandalone()) installButton.classList.add('d-none');
 })();
-</script>
-<script>
-  // --- ABSENSI GURU QR + GPS ---
-  var guruQrScannerInstance=null, guruQrBusy=false, guruQrStarting=false;
-  function setGuruQrStatus(message,type){var el=document.getElementById('guruQrStatus');if(el){el.className='alert mt-3 mb-0 '+(type==='error'?'alert-danger':type==='success'?'alert-success':'alert-light border');el.textContent=message;el.classList.remove('d-none');}}
-  function updateGuruQrMode(){
-    var jenis=document.getElementById('guruQrJenis'),status=document.getElementById('guruQrStatusSelect'),wrap=document.getElementById('guruQrStatusWrap'),leave=document.getElementById('guruLeaveInline'),scan=document.getElementById('guruQrScannerArea');
-    var pulang=jenis&&jenis.value==='pulang', izin=!pulang&&status&&status.value!=='Hadir';
-    if(wrap)wrap.classList.toggle('d-none',pulang); if(leave)leave.classList.toggle('d-none',!izin); if(scan)scan.classList.toggle('d-none',izin);
-    if(izin){var ls=document.getElementById('guruLeaveStatus');if(ls)ls.value=status.value;stopGuruQrScanner();}
-    if(!izin&&leave){var out=document.getElementById('guruLeaveResult');if(out)out.textContent='';}
-  }
-  function stopGuruQrScanner(){
-    var scanner=guruQrScannerInstance; if(!scanner)return Promise.resolve();
-    guruQrScannerInstance=null;
-    return Promise.resolve().then(function(){return scanner.stop().catch(function(){});}).then(function(){try{scanner.clear();}catch(e){}}).finally(function(){guruQrStarting=false;});
-  }
-  function startGuruQrScanner(){
-    if(guruQrBusy||guruQrStarting)return;
-    if(!window.Html5Qrcode){setGuruQrStatus('Library pemindai QR belum tersedia. Muat ulang aplikasi.','error');return;}
-    var target=document.getElementById('guruQrReader'); if(!target){setGuruQrStatus('Area kamera tidak ditemukan. Muat ulang menu Absensi QR Guru.','error');return;}
-    guruQrStarting=true;setGuruQrStatus('Menyiapkan kamera…');
-    stopGuruQrScanner().then(function(){
-      var scanner=new Html5Qrcode('guruQrReader');guruQrScannerInstance=scanner;
-      return scanner.start({facingMode:'environment'},{fps:10,qrbox:function(w,h){var side=Math.floor(Math.min(w,h)*0.72);return {width:side,height:side};},aspectRatio:1.0},function(decoded){
-        if(guruQrBusy)return;guruQrBusy=true;setGuruQrStatus('QR terbaca. Memproses absensi dan lokasi GPS…');
-        stopGuruQrScanner().then(function(){submitGuruQrAttendance(decoded);});
-      },function(){}).then(function(){guruQrStarting=false;setGuruQrStatus('Kamera aktif. Arahkan QR pada kartu guru ke kotak pemindai.');}).catch(function(err){guruQrStarting=false;guruQrScannerInstance=null;try{scanner.clear();}catch(e){}setGuruQrStatus('Kamera tidak dapat dibuka: '+(err&&err.message?err.message:err),'error');});
-    });
-  }
-  function submitGuruQrAttendance(qrToken){
-    setGuruQrStatus('Memeriksa QR dan mengambil lokasi GPS…');
-    if(!navigator.geolocation){setGuruQrStatus('Browser tidak mendukung GPS.','error');guruQrBusy=false;return;}
-    navigator.geolocation.getCurrentPosition(function(pos){
-      google.script.run.withSuccessHandler(function(res){res=res||{};var wa=res.whatsapp&&res.whatsapp.success?'Notifikasi WhatsApp terkirim.':'Absensi tercatat, tetapi WhatsApp belum terkirim: '+((res.whatsapp&&res.whatsapp.message)||'periksa nomor guru dan koneksi Gateway.');setGuruQrStatus((res.message||'Absensi berhasil.')+' | '+(res.nama||'')+' | '+(res.waktu||'')+' | '+(res.jarak||0)+' m. '+wa,'success');guruQrBusy=false;loadJurnalData();loadRekapStatusKehadiranGuru();})
-      .withFailureHandler(function(err){setGuruQrStatus(err&&err.message?err.message:'Absensi gagal.','error');guruQrBusy=false;})
-      .catatAbsensiGuruQr({qrToken:qrToken,jenis:document.getElementById('guruQrJenis').value,lat:pos.coords.latitude,lng:pos.coords.longitude});
-    },function(err){setGuruQrStatus('Lokasi GPS gagal diperoleh: '+err.message+'. Pastikan izin lokasi aktif.','error');guruQrBusy=false;},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
-  }
-  function printGuruQrCard(nip){
-    var g=(globalMasterData.guru||[]).find(function(x){return String(x[0])===String(nip);});if(!g){appNotify('Data guru tidak ditemukan.','error');return;}
-    var token=String(g[14]||g[0]||'').trim();if(!token){appNotify('NIP guru belum diisi. Lengkapi NIP pada Master Guru terlebih dahulu.','error');return;}
-    var w=window.open('','_blank','width=520,height=680');if(!w){appNotify('Izinkan pop-up untuk mencetak kartu QR.','error');return;}
-    w.document.write('<!doctype html><html><head><title>Kartu Guru</title><style>body{font-family:Arial;text-align:center;padding:30px}.card{border:2px solid #1748c9;border-radius:18px;padding:24px;width:320px;margin:auto}#qr{display:flex;justify-content:center;margin:20px}h2{margin:8px 0}small{color:#555}</style>
-<style id="simada-attendance-legend-horizontal-style">
-/* Legenda rekap guru dan siswa dibuat horizontal dengan simbol centang berwarna. */
-.attendance-legend-horizontal .attendance-legend-items{display:flex;flex-wrap:wrap;align-items:center;gap:9px 20px;width:100%;}
-.attendance-legend-horizontal .attendance-legend-items>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;line-height:1.35;color:#566174;}
-.attendance-legend-horizontal .attendance-legend-items .guru-status-mark,
-.attendance-legend-horizontal .attendance-legend-items .sqr-status-mark{display:inline-flex;flex:0 0 19px;width:19px;height:19px;min-width:19px;align-items:center;justify-content:center;border-radius:50%;font-size:12px;font-weight:1000;line-height:1;color:#fff;}
-.attendance-legend-horizontal .attendance-legend-items .guru-status-mark.is-leave,
-.attendance-legend-horizontal .attendance-legend-items .sqr-status-mark.is-leave{color:#674600;}
-@media(max-width:600px){.attendance-legend-horizontal .attendance-legend-items{gap:8px 13px}.attendance-legend-horizontal .attendance-legend-items>span{font-size:11px;}}
-</style>
-</head><body><div class="card"><h2>MAS DARUL AMIN</h2><p>KARTU ABSENSI GURU</p><div id="qr"></div><h3>'+String(g[1]||'').replace(/[<>]/g,'')+'</h3><small>NIP: '+String(g[0]||'').replace(/[<>]/g,'')+'</small><p><small>Gunakan QR ini untuk absensi masuk dan pulang melalui siMADA.</small></p></div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>new QRCode(document.getElementById("qr"),{text:'+JSON.stringify(token)+',width:220,height:220});setTimeout(function(){window.print()},700)<\/script></body></html>');w.document.close();
-  }
 </script>
 <style id="simada-jurnal-modern-v1">
 #sec-jurnal{--jr-blue:#087fc5;--jr-teal:#079b91;--jr-green:#16a765;--jr-ink:#17365d;--jr-line:#d7eaf0}
