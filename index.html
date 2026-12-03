@@ -7885,13 +7885,26 @@
     scannerInstance = null;
     if (current) {
       try {
-        if (typeof current.isScanning === 'function' && current.isScanning()) await current.stop();
+        // Html5Qrcode memakai isScanning sebagai PROPERTY boolean, bukan method.
+        // Tetap dukung method untuk kompatibilitas dengan versi library lain.
+        var scanning = typeof current.isScanning === 'function'
+          ? current.isScanning()
+          : current.isScanning === true;
+        if (scanning && typeof current.stop === 'function') await current.stop();
       } catch (e) {
         console.warn('[siMADA QR Guru] Gagal menghentikan kamera:', e);
       }
-      try { current.clear(); } catch (e) {}
+      try { if (typeof current.clear === 'function') current.clear(); } catch (e) {}
     }
     starting = false;
+    var target = document.getElementById('guruQrReader');
+    if (target) {
+      target.querySelectorAll('video').forEach(function (video) {
+        try { var stream = video.srcObject; if (stream && stream.getTracks) stream.getTracks().forEach(function (track) { track.stop(); }); } catch (e) {}
+        try { video.pause(); video.srcObject = null; } catch (e) {}
+      });
+    }
+    status('Kamera berhasil dimatikan.', 'success');
   };
 
   window.updateGuruQrMode = function () {
