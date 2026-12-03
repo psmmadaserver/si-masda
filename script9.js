@@ -2537,15 +2537,15 @@
     var isGuru = currentUser && String(currentUser.role).toLowerCase() === 'guru';
     if (!bulanTahun) { appNotify('Silakan pilih Bulan & Tahun terlebih dahulu!'); return; }
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Memperbarui...'; }
-    tbody.innerHTML = '<tr><td colspan="11" class="text-center text-muted">Sedang memperbarui rekap honor...</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="12" class="text-center text-muted">Sedang memperbarui rekap honor...</td></tr>';
     var runner = google.script.run.withFailureHandler(function(err) {
       if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-arrow-clockwise me-1"></i> Hitung / Perbarui Rekap'; }
-      tbody.innerHTML = '<tr><td colspan="11" class="text-center text-danger">' + (err.message || err) + '</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="12" class="text-center text-danger">' + (err.message || err) + '</td></tr>';
       appNotify('Gagal memperbarui rekap honor: ' + (err.message || err), 'error');
     }).withSuccessHandler(function(data) {
       var freshData = Array.isArray(data) ? data : [];
       var snapshot = JSON.stringify(freshData.map(function(x) {
-        return [x.nip,x.nama,x.kategoriHonor||'Pengajar',Number(x.kehadiran)||0,Number(x.tarif)||0,Number(x.hariTransport)||0,Number(x.transport)||0,Number(x.jabatan)||0];
+        return [x.nip,x.nama,x.kategoriHonor||'Pengajar',Number(x.kehadiran)||0,Number(x.tarif)||0,Number(x.hariTransport)||0,Number(x.transport)||0,Number(x.jabatan)||0,x.pembayaran&&x.pembayaran.status||'',x.pembayaran&&x.pembayaran.tanggal||''];
       }));
       var previousSnapshot = honorSnapshotByPeriod[bulanTahun];
       var hadPrevious = Object.prototype.hasOwnProperty.call(honorSnapshotByPeriod, bulanTahun);
@@ -2554,14 +2554,20 @@
       if (isGuru) {
         renderTeacherHonorDashboard(currentHonorData[0] || null, bulanTahun);
         document.getElementById('teacherHonorDashboard').classList.remove('d-none');
+        document.getElementById('teacherHonorHistoryCard').classList.remove('d-none');
+        document.getElementById('honorPaymentAdminPanel').classList.add('d-none');
         document.getElementById('honorTableWrap').classList.add('d-none');
+        loadTeacherHonorHistory();
       } else {
         document.getElementById('teacherHonorDashboard').classList.add('d-none');
+        document.getElementById('teacherHonorHistoryCard').classList.add('d-none');
+        document.getElementById('honorPaymentAdminPanel').classList.remove('d-none');
         document.getElementById('honorTableWrap').classList.remove('d-none');
+        var dateInput=document.getElementById('honorTanggalBayar'); if(dateInput&&!dateInput.value)dateInput.value=getLocalTodayStr();
       }
       var html = '', grandTotal = 0;
       if (!currentHonorData.length) {
-        html = '<tr><td colspan="11" class="text-center text-muted">Belum ada data pegawai pada Master Guru.</td></tr>';
+        html = '<tr><td colspan="12" class="text-center text-muted">Belum ada data pegawai pada Master Guru.</td></tr>';
       } else {
         currentHonorData.forEach(function(item) {
           var tarif = Number(item.tarif) || 0;
@@ -2573,7 +2579,8 @@
           grandTotal += total;
           var kategori = item.kategoriHonor || 'Pengajar';
           var badgeKategori = kategori === 'Non-Pengajar' ? 'bg-info text-dark' : (kategori === 'Gabungan' ? 'bg-warning text-dark' : 'bg-primary');
-          html += '<tr><td>' + (item.nip || '-') + '</td><td class="fw-semibold">' + (item.nama || '-') + '</td>';
+          var sudahDibayar=!!item.pembayaran;
+          html += '<tr><td class="text-center honor-admin-col">'+(sudahDibayar?'<i class="bi bi-check-circle-fill text-success" title="Sudah dibayar"></i>':'<input class="form-check-input honor-pilih-guru" type="checkbox" value="'+String(item.nip||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" aria-label="Pilih '+String(item.nama||'').replace(/"/g,'&quot;')+'">')+'</td><td>' + (item.nip || '-') + '</td><td class="fw-semibold">' + (item.nama || '-') + '</td>';
           html += '<td><span class="badge '+badgeKategori+'">' + kategori + '</span></td>';
           html += '<td class="text-center"><span class="badge bg-primary">' + kehadiran + ' jurnal</span></td>';
           html += '<td class="text-end">' + formatRupiah(tarif) + '</td>';
@@ -2581,7 +2588,7 @@
           html += '<td class="text-end">' + formatRupiah(transport) + '</td>';
           html += '<td class="text-end">' + formatRupiah(jabatan) + '</td>';
           html += '<td class="text-end fw-bold text-dark">' + formatRupiah(total) + '</td><td style="min-width:150px;height:48px"></td>';
-          html += '<td class="text-center"><button type="button" class="btn btn-sm btn-outline-success" title="Cetak slip guru ini" onclick="printHonorSlipByNip(decodeURIComponent(\'' + encodeURIComponent(String(item.nip || '')) + '\'))"><i class="bi bi-printer-fill"></i></button></td></tr>';
+          html += '<td class="text-center">'+(sudahDibayar?'<span class="badge bg-success-subtle text-success d-block mb-1">Sudah Dibayar</span><small class="text-muted d-block mb-1">'+(item.pembayaran.tanggal||'')+'</small>':'<button type="button" class="btn btn-sm btn-outline-success mb-1" onclick="konfirmasiBayarHonorGuru(\''+encodeURIComponent(String(item.nip||''))+ '\')"><i class="bi bi-check2-circle me-1"></i>Bayar</button>')+'<button type="button" class="btn btn-sm btn-outline-secondary d-block mx-auto" title="Cetak slip guru ini" onclick="printHonorSlipByNip(decodeURIComponent(\'' + encodeURIComponent(String(item.nip || '')) + '\'))"><i class="bi bi-printer-fill"></i></button></td></tr>';
         });
       }
       tbody.innerHTML = html;
@@ -2697,7 +2704,50 @@
       console.error('[siMADA] Cetak slip honor gagal:', err);
     }
   }
+  function konfirmasiBayarHonorGuru(encodedNip) {
+    var nip=decodeURIComponent(String(encodedNip||'')),bulan=document.getElementById('honorBulan').value;
+    var item=(currentHonorData||[]).find(function(x){return String(x.nip||'')===nip;});
+    if(!item||!bulan)return;
+    var tanggal=(document.getElementById('honorTanggalBayar')||{}).value||getLocalTodayStr();
+    if(!window.confirm('Konfirmasi pembayaran honor '+item.nama+' sebesar '+formatRupiah(item.totalHonor)+' untuk periode '+bulan+'?'))return;
+    var keterangan=window.prompt('Keterangan pembayaran (opsional):','')||'';
+    google.script.run.withFailureHandler(function(err){appNotify('Gagal menyimpan pembayaran: '+(err.message||err),'error');})
+      .withSuccessHandler(function(res){appNotify((res&&res.message)||'Pembayaran berhasil disimpan.','success');loadHonorGuru();})
+      .simpanPembayaranHonorGuru({periode:bulan,nip:nip,tanggalDibayar:tanggal,keterangan:keterangan});
+  }
+  function bayarHonorMassalTerpilih() {
+    var nips=Array.prototype.slice.call(document.querySelectorAll('.honor-pilih-guru:checked')).map(function(x){return x.value;});
+    if(!nips.length){appNotify('Pilih minimal satu guru yang belum dibayar.','warning');return;}
+    var bulan=document.getElementById('honorBulan').value,tanggal=(document.getElementById('honorTanggalBayar')||{}).value||getLocalTodayStr();
+    var jumlah=nips.reduce(function(sum,nip){var x=(currentHonorData||[]).find(function(y){return String(y.nip)===String(nip);});return sum+(x?Number(x.totalHonor)||0:0);},0);
+    if(!window.confirm('Konfirmasi pembayaran massal untuk '+nips.length+' guru dengan total '+formatRupiah(jumlah)+' pada periode '+bulan+'?'))return;
+    var keterangan=window.prompt('Keterangan pembayaran massal (opsional):','')||'';
+    google.script.run.withFailureHandler(function(err){appNotify('Pembayaran massal gagal: '+(err.message||err),'error');})
+      .withSuccessHandler(function(res){appNotify((res&&res.message)||'Pembayaran massal selesai.','success');loadHonorGuru();})
+      .simpanPembayaranHonorMassal({periode:bulan,nips:nips,tanggalDibayar:tanggal,keterangan:keterangan});
+  }
+  function loadTeacherHonorHistory() {
+    var body=document.getElementById('teacherHonorHistoryBody');if(!body)return;
+    body.innerHTML='<tr><td colspan="4" class="text-center text-muted">Memuat riwayat pembayaran...</td></tr>';
+    google.script.run.withFailureHandler(function(err){body.innerHTML='<tr><td colspan="4" class="text-center text-danger">'+(err.message||err)+'</td></tr>';})
+      .withSuccessHandler(function(rows){rows=Array.isArray(rows)?rows:[];document.getElementById('teacherHonorHistoryCount').innerText=rows.length+' Pembayaran';
+        if(!rows.length){body.innerHTML='<tr><td colspan="4" class="text-center text-muted py-3">Belum ada riwayat pembayaran honor.</td></tr>';return;}
+        body.innerHTML=rows.map(function(x,i){var d=x.tanggalDibayar||'-';return '<tr><td class="fw-semibold">'+x.periode+'</td><td class="text-end fw-bold text-success">'+formatRupiah(x.total)+'</td><td>'+d+'</td><td class="text-center"><button class="btn btn-sm btn-outline-primary" type="button" onclick="lihatDetailRiwayatHonor('+i+')"><i class="bi bi-eye me-1"></i>Detail</button></td></tr>';}).join('');
+        window._teacherHonorHistoryRows=rows;
+      }).getRiwayatPembayaranHonorSaya();
+  }
+  function lihatDetailRiwayatHonor(index) {
+    var x=(window._teacherHonorHistoryRows||[])[index];if(!x)return;
+    var lines=[['Honor mengajar ('+x.jurnal+' jurnal × '+formatRupiah(x.tarif)+')',x.honorMengajar],['Transport ('+x.hariQR+' hari × '+formatRupiah(x.transportRate)+')',x.totalTransport],['Tunjangan jabatan',x.jabatan]];
+    var html='<div class="mb-3"><div class="small text-muted">Periode pembayaran</div><h5 class="fw-bold mb-0">'+x.periode+'</h5><div class="small text-muted">Dibayar '+(x.tanggalDibayar||'-')+'</div></div><div class="table-responsive"><table class="table table-sm"><tbody>'+lines.map(function(r){return '<tr><td>'+r[0]+'</td><td class="text-end">'+formatRupiah(r[1])+'</td></tr>';}).join('')+'<tr class="fw-bold table-light"><td>Total diterima</td><td class="text-end text-success">'+formatRupiah(x.total)+'</td></tr></tbody></table></div>'+(x.keterangan?'<div class="small text-muted">Keterangan: '+x.keterangan+'</div>':'');
+    document.getElementById('honorHistoryDetailBody').innerHTML=html;
+    var modal=bootstrap.Modal.getOrCreateInstance(document.getElementById('honorHistoryDetailModal'));modal.show();
+  }
+
   // Ekspos eksplisit untuk tombol onclick pada tabel dan kartu Honor Guru.
+  window.konfirmasiBayarHonorGuru = konfirmasiBayarHonorGuru;
+  window.bayarHonorMassalTerpilih = bayarHonorMassalTerpilih;
+  window.lihatDetailRiwayatHonor = lihatDetailRiwayatHonor;
   window.printHonorSlipByNip = printHonorSlipByNip;
   window.printHonorSlips = printHonorSlips;
 
