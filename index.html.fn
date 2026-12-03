@@ -1,0 +1,38 @@
+async function startGuruQrScanner(){
+    if(guruQrBusy||guruQrStarting)return;
+    if(typeof Html5Qrcode==='undefined'){setGuruQrStatus('Library pemindai QR belum tersedia. Periksa koneksi internet lalu muat ulang aplikasi.','error');return;}
+    var target=document.getElementById('guruQrReader');
+    if(!target){setGuruQrStatus('Area kamera tidak ditemukan. Muat ulang menu Absensi QR Guru.','error');return;}
+    if(!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      setGuruQrStatus('Kamera memerlukan HTTPS dan izin kamera browser. Buka aplikasi melalui alamat HTTPS langsung.','error');return;
+    }
+    guruQrStarting=true;setGuruQrStatus('Meminta izin dan menyiapkan kamera…');
+    try{
+      await stopGuruQrScanner();
+      target.innerHTML='';
+      // Meminta izin lebih dahulu agar daftar kamera memuat label perangkat.
+      var permissionStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
+      permissionStream.getTracks().forEach(function(track){track.stop();});
+      var cameras=await Html5Qrcode.getCameras();
+      if(!cameras||!cameras.length)throw new Error('Browser tidak menemukan kamera. Tutup aplikasi lain yang sedang memakai kamera.');
+      var camera=cameras.find(function(item){return /back|rear|environment|belakang/i.test(item.label||'');})||cameras[cameras.length-1];
+      var formats=typeof Html5QrcodeSupportedFormats!=='undefined' ? [Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.CODE_93,Html5QrcodeSupportedFormats.CODABAR,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.ITF].filter(function(value){return typeof value==='number';}) : [];
+      var scanner;
+      try{scanner=formats.length?new Html5Qrcode('guruQrReader',{formatsToSupport:formats,verbose:false}):new Html5Qrcode('guruQrReader');}
+      catch(initError){scanner=new Html5Qrcode('guruQrReader');}
+      guruQrScannerInstance=scanner;
+      await scanner.start(camera.id,{fps:12,qrbox:function(w,h){var side=Math.floor(Math.min(w,h)*.72);return {width:side,height:side};},aspectRatio:1.0,disableFlip:false},function(decoded){
+        if(guruQrBusy)return;
+        guruQrBusy=true;setGuruQrStatus('QR terbaca. Memproses absensi dan lokasi GPS…');
+        stopGuruQrScanner().then(function(){submitGuruQrAttendance(decoded);});
+      });
+      guruQrStarting=false;setGuruQrStatus('Kamera aktif. Arahkan QR/barcode pada kartu guru ke kotak pemindai.');
+    }catch(err){
+      var scannerOnError=guruQrScannerInstance;guruQrScannerInstance=null;
+      if(scannerOnError){try{await scannerOnError.stop();}catch(e){}try{scannerOnError.clear();}catch(e){}}
+      guruQrStarting=false;
+      var detail=err&&err.message?err.message:String(err||'Kesalahan tidak diketahui');
+      setGuruQrStatus('Kamera tidak dapat dibuka: '+detail+'. Periksa izin kamera browser dan pastikan kamera tidak sedang digunakan aplikasi lain.','error');
+    }
+  }
+  function submitGuruQrAttendance
