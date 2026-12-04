@@ -1406,8 +1406,8 @@
 <style id="kurikulum-bk-menu-style">
 #kurikulumAttendanceTabs .nav-link{border:1px solid #dce6f4;background:#fff;color:#24416f;font-weight:750;border-radius:12px;padding:10px 16px;white-space:nowrap}
 #kurikulumAttendanceTabs .nav-link.active{background:linear-gradient(110deg,#1748f5,#08a8c7);border-color:transparent;color:#fff;box-shadow:0 5px 14px rgba(23,72,245,.18)}
-#sec-kurikulum .guru-qr-table-card,#sec-kurikulum .student-qr-table-card{margin-top:0!important}
-#sec-kurikulum .table-responsive{max-width:100%}
+#sec-kurikulum .guru-qr-table-card,#sec-kesiswaan .student-qr-table-card{margin-top:0!important}
+#sec-kurikulum .table-responsive,#sec-kesiswaan .student-qr-table-card .table-responsive{max-width:100%}
 #sec-bimbinganKonseling .bk-pembinaan-content{display:block}
 #sec-kesiswaan #kesAdminPanel > .row:first-child > div{flex:0 0 50%;max-width:50%}
 @media(max-width:575.98px){#sec-kesiswaan #kesAdminPanel > .row:first-child > div{flex:0 0 100%;max-width:100%}}
@@ -2599,9 +2599,29 @@
 <div class="card shadow-sm border-0 mb-3" style="border-top:4px solid #214cff!important;border-radius:16px"><div class="card-body py-3 d-flex align-items-center justify-content-between flex-wrap gap-2"><div><h4 class="fw-bold mb-1" style="color:#17336c">Kesiswaan Madrasah</h4><div class="text-muted small">Pelanggaran dan prestasi peserta didik</div></div><span class="badge rounded-pill text-bg-primary" id="kesTahunPelajaran">Tahun Pelajaran</span></div></div>
 <div class="d-none" id="kesAdminPanel">
 <div class="row g-3 mb-3"><div class="col-12 col-md-4"><div class="card border-0 shadow-sm p-3 h-100" style="background:linear-gradient(135deg,#fff0f1,#ffe0e7)"><div class="d-flex align-items-center gap-2 mb-1"><span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width:42px;height:42px;background:rgba(220,53,69,.13);color:#dc3545"><i class="bi bi-exclamation-triangle-fill fs-5"></i></span><div class="small text-danger fw-semibold">Total Poin Pelanggaran</div></div><div class="fs-2 fw-bold" id="kesAdminPelanggaran">0</div></div></div><div class="col-12 col-md-4"><div class="card border-0 shadow-sm p-3 h-100" style="background:linear-gradient(135deg,#eff5ff,#d9e8ff)"><div class="d-flex align-items-center gap-2 mb-1"><span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width:42px;height:42px;background:rgba(13,110,253,.13);color:#0d6efd"><i class="bi bi-trophy-fill fs-5"></i></span><div class="small text-primary fw-semibold">Total Poin Prestasi</div></div><div class="fs-2 fw-bold" id="kesAdminPrestasi">0</div></div></div></div>
-<ul class="nav nav-tabs mb-0 flex-nowrap bg-white border rounded-top-3 p-2 kes-subnav" id="kesAdminTabs" style="border-color:#d8e2f3!important"><li class="nav-item"><button class="nav-link active" data-bs-target="#kesTabPelanggaran" data-bs-toggle="pill"><i class="bi bi-exclamation-triangle me-1"></i> Pelanggaran Siswa</button></li><li class="nav-item"><button class="nav-link" data-bs-target="#kesTabJenisPelanggaran" data-bs-toggle="pill"><i class="bi bi-list-check me-1"></i> Jenis Pelanggaran</button></li><li class="nav-item"><button class="nav-link" data-bs-target="#kesTabPrestasi" data-bs-toggle="pill"><i class="bi bi-trophy me-1"></i> Prestasi Siswa</button></li><li class="nav-item"><button class="nav-link" data-bs-target="#kesTabJenisPrestasi" data-bs-toggle="pill"><i class="bi bi-award me-1"></i> Jenis Prestasi</button></li></ul>
+<ul class="nav nav-tabs mb-0 flex-nowrap bg-white border rounded-top-3 p-2 kes-subnav" id="kesAdminTabs" style="border-color:#d8e2f3!important"><li class="nav-item"><button class="nav-link active" id="kesTabRekapSiswaBtn" data-bs-target="#kesTabRekapSiswa" data-bs-toggle="pill" type="button" role="tab" aria-controls="kesTabRekapSiswa" aria-selected="true" onclick="setTimeout(loadRekapStatusKehadiranSiswa, 80)"><i class="bi bi-calendar-check me-1"></i> Rekap Kehadiran Siswa</button></li><li class="nav-item"><button class="nav-link" data-bs-target="#kesTabPelanggaran" data-bs-toggle="pill"><i class="bi bi-exclamation-triangle me-1"></i> Pelanggaran Siswa</button></li><li class="nav-item"><button class="nav-link" data-bs-target="#kesTabJenisPelanggaran" data-bs-toggle="pill"><i class="bi bi-list-check me-1"></i> Jenis Pelanggaran</button></li><li class="nav-item"><button class="nav-link" data-bs-target="#kesTabPrestasi" data-bs-toggle="pill"><i class="bi bi-trophy me-1"></i> Prestasi Siswa</button></li><li class="nav-item"><button class="nav-link" data-bs-target="#kesTabJenisPrestasi" data-bs-toggle="pill"><i class="bi bi-award me-1"></i> Jenis Prestasi</button></li></ul>
 <div class="tab-content card p-3 p-md-4 shadow-sm border-0 rounded-top-0">
-<div class="tab-pane fade show active" id="kesTabPelanggaran"><div class="card border-0 shadow-sm p-3 mb-3"><h6 class="fw-bold">Input Pelanggaran Siswa</h6><div class="row g-2"><div class="col-12 col-md-3"><label class="form-label small">Tanggal</label><input class="form-control" id="kesPelTanggal" type="date"/></div><div class="col-12 col-md-3"><label class="form-label small">Nama Siswa</label><select class="form-select" id="kesPelSiswa"><option value="">-- Pilih Siswa --</option></select></div><div class="col-12 col-md-3"><label class="form-label small">Jenis Pelanggaran</label><select class="form-select" id="kesPelJenis" onchange="kesUpdatePoint('pelanggaran')"><option value="">-- Pilih Jenis --</option></select></div><div class="col-6 col-md-1"><label class="form-label small">Poin</label><input class="form-control" id="kesPelPoin" readonly=""/></div><div class="col-6 col-md-2"><label class="form-label small">Ditemukan Oleh</label><input class="form-control" id="kesPelPenemu" placeholder="Nama penemu"/></div><div class="col-12"><label class="form-label small">Keterangan</label><input class="form-control" id="kesPelKet" placeholder="Keterangan tambahan (opsional)"/></div><div class="col-12"><button class="btn btn-primary" onclick="kesSimpanTransaksi('pelanggaran')">Simpan Pelanggaran</button></div></div></div><div class="card border-0 shadow-sm p-3"><div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2"><h6 class="fw-bold mb-0">Riwayat Pelanggaran Tahun Berjalan</h6><div style="min-width:190px"><select class="form-select form-select-sm" id="kesFilterKelasPelanggaran" onchange="kesFilterRiwayatAdmin('pelanggaran')"><option value="">Semua Kelas</option></select></div></div><div id="kesAdminListPelanggaran"></div></div></div>
+<div class="tab-pane fade show active" id="kesTabRekapSiswa" role="tabpanel" aria-labelledby="kesTabRekapSiswaBtn">      <div class="card border-0 shadow-sm rounded-4 mt-4 student-qr-table-card">
+  <div class="card-body p-3 p-md-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div><div class="d-flex flex-wrap align-items-center gap-2"><h5 class="fw-bold mb-1"><i class="bi bi-table me-2"></i>Rekap Kehadiran Siswa</h5><span class="sqr-total-badge">Total Siswa <strong id="sqrTotalSiswa">0 (0,00%)</strong></span></div><div class="small text-muted">Ringkasan status kehadiran siswa pada periode yang dipilih.</div></div>
+      <div class="d-flex flex-wrap gap-2 align-items-end">
+        <div id="sqrDailyDateWrap"><label class="form-label small mb-1" for="studentAttendanceDate">Tanggal</label><input class="form-control form-control-sm" id="studentAttendanceDate" type="date" onchange="loadRekapStatusKehadiranSiswa()"/></div>
+        <div id="sqrMonthlyDateWrap" class="d-none"><label class="form-label small mb-1" for="studentAttendanceMonth">Bulan</label><input class="form-control form-control-sm" id="studentAttendanceMonth" type="month" onchange="loadRekapStatusKehadiranSiswa()"/></div>
+        <div class="btn-group btn-group-sm sqr-period-switch" role="group" aria-label="Jenis rekap">
+          <button class="btn btn-warning active" id="sqrDailyBtn" type="button" onclick="setStudentQrReportMode('daily')">Rekap Harian</button>
+          <button class="btn btn-outline-warning" id="sqrMonthlyBtn" type="button" onclick="setStudentQrReportMode('monthly')">Rekap Bulanan</button>
+        </div>
+        <button class="btn btn-outline-danger btn-sm" type="button" onclick="exportAbsensiQrPdf('siswa')"><i class="bi bi-file-earmark-pdf me-1"></i>Export PDF</button>
+        <button class="btn btn-outline-warning btn-sm" type="button" onclick="loadRekapStatusKehadiranSiswa()"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+      </div>
+    </div>
+    <div class="table-search-toolbar no-print" data-table-search="studentAttendanceSummaryBody"><div class="input-group input-group-sm table-search-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" data-table-search-input="studentAttendanceSummaryBody" placeholder="Cari nama siswa atau NISN..." aria-label="Cari nama siswa atau NISN..."></div><span class="table-search-count small text-muted" data-table-search-count="studentAttendanceSummaryBody"></span></div><div class="table-responsive"><table class="table table-bordered table-sm align-middle text-center mb-0" id="studentAttendanceSummaryTable"><thead><tr id="studentAttendanceSummaryHead"><th class="sqr-total-spacer" colspan="2"></th><th class="sqr-total-cell sqr-missing"><strong id="sqrTotalBelum">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-present"><strong id="sqrTotalHadir">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-late"><strong id="sqrTotalTerlambat">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-leave"><strong id="sqrTotalIzin">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-sick"><strong id="sqrTotalSakit">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-alpha"><strong id="sqrTotalAlpha">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-home"><strong id="sqrTotalPulangTepat">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-early"><strong id="sqrTotalPulangAwal">0 (0,00%)</strong></th></tr><tr><th>NISN</th><th>Nama Siswa</th><th>Belum Absen</th><th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Alpha</th><th>Pulang Tepat Waktu</th><th>Pulang Awal</th></tr></thead><tbody id="studentAttendanceSummaryBody"><tr><td colspan="10" class="text-muted">Pilih tanggal atau tekan Refresh.</td></tr></tbody></table></div>
+    <div class="sqr-legend mt-3 attendance-legend-horizontal"><div class="fw-bold mb-2"><i class="bi bi-info-circle-fill me-2"></i>Keterangan Simbol &amp; Status</div><div class="attendance-legend-items"><span><i class="sqr-status-mark is-missing">✓</i>Belum Absen</span><span><i class="sqr-status-mark is-present">✓</i>Hadir</span><span><i class="sqr-status-mark is-late">✓</i>Terlambat</span><span><i class="sqr-status-mark is-leave">✓</i>Izin</span><span><i class="sqr-status-mark is-sick">✓</i>Sakit</span><span><i class="sqr-status-mark is-alpha">✓</i>Alpha</span><span><i class="sqr-status-mark is-home">✓</i>Pulang Tepat Waktu</span><span><i class="sqr-status-mark is-early">✓</i>Pulang Awal</span></div><div class="small text-muted mt-2">Rekap bulanan menampilkan akumulasi status pada hari efektif di bulan yang dipilih. Pulang Awal dihitung untuk siswa yang sudah absen masuk tetapi belum tercatat QR Pulang atau pulang sebelum batas waktu.</div></div>
+  </div>
+</div>
+</div>
+<div class="tab-pane fade" id="kesTabPelanggaran"><div class="card border-0 shadow-sm p-3 mb-3"><h6 class="fw-bold">Input Pelanggaran Siswa</h6><div class="row g-2"><div class="col-12 col-md-3"><label class="form-label small">Tanggal</label><input class="form-control" id="kesPelTanggal" type="date"/></div><div class="col-12 col-md-3"><label class="form-label small">Nama Siswa</label><select class="form-select" id="kesPelSiswa"><option value="">-- Pilih Siswa --</option></select></div><div class="col-12 col-md-3"><label class="form-label small">Jenis Pelanggaran</label><select class="form-select" id="kesPelJenis" onchange="kesUpdatePoint('pelanggaran')"><option value="">-- Pilih Jenis --</option></select></div><div class="col-6 col-md-1"><label class="form-label small">Poin</label><input class="form-control" id="kesPelPoin" readonly=""/></div><div class="col-6 col-md-2"><label class="form-label small">Ditemukan Oleh</label><input class="form-control" id="kesPelPenemu" placeholder="Nama penemu"/></div><div class="col-12"><label class="form-label small">Keterangan</label><input class="form-control" id="kesPelKet" placeholder="Keterangan tambahan (opsional)"/></div><div class="col-12"><button class="btn btn-primary" onclick="kesSimpanTransaksi('pelanggaran')">Simpan Pelanggaran</button></div></div></div><div class="card border-0 shadow-sm p-3"><div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2"><h6 class="fw-bold mb-0">Riwayat Pelanggaran Tahun Berjalan</h6><div style="min-width:190px"><select class="form-select form-select-sm" id="kesFilterKelasPelanggaran" onchange="kesFilterRiwayatAdmin('pelanggaran')"><option value="">Semua Kelas</option></select></div></div><div id="kesAdminListPelanggaran"></div></div></div>
 <div class="tab-pane fade" id="kesTabJenisPelanggaran"><div class="card border-0 shadow-sm p-3 mb-3"><h6 class="fw-bold" id="kesJenisPelFormTitle">Tambah Jenis Pelanggaran</h6><input id="kesJenisPelId" type="hidden"/><div class="row g-2"><div class="col-md-7"><input class="form-control" id="kesJenisPelNama" placeholder="Nama jenis pelanggaran"/></div><div class="col-md-2"><input class="form-control" id="kesJenisPelPoin" min="1" placeholder="Poin" type="number"/></div><div class="col-md-3"><button class="btn btn-primary w-100" onclick="kesSimpanJenis('pelanggaran')">Simpan Jenis</button></div></div></div><div class="card border-0 shadow-sm p-3"><div id="kesJenisPelList"></div></div></div>
 
 <div class="tab-pane fade" id="kesTabPrestasi"><div class="card border-0 shadow-sm p-3 mb-3"><h6 class="fw-bold">Input Prestasi Siswa</h6><div class="row g-2"><div class="col-md-3"><label class="form-label small">Tanggal</label><input class="form-control" id="kesPreTanggal" type="date"/></div><div class="col-md-3"><label class="form-label small">Nama Siswa</label><select class="form-select" id="kesPreSiswa"><option value="">-- Pilih Siswa --</option></select></div><div class="col-md-3"><label class="form-label small">Jenis Prestasi</label><select class="form-select" id="kesPreJenis" onchange="kesUpdatePoint('prestasi')"><option value="">-- Pilih Jenis --</option></select></div><div class="col-md-1"><label class="form-label small">Poin</label><input class="form-control" id="kesPrePoin" readonly=""/></div><div class="col-md-2"><label class="form-label small">Ditemukan Oleh</label><input class="form-control" id="kesPrePenemu" placeholder="Penemu"/></div><div class="col-12"><label class="form-label small">Keterangan</label><input class="form-control" id="kesPreKet"/></div><div class="col-12"><button class="btn btn-primary" onclick="kesSimpanTransaksi('prestasi')">Simpan Prestasi</button></div></div></div><div class="card border-0 shadow-sm p-3"><div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2"><h6 class="fw-bold mb-0">Riwayat Prestasi</h6><div style="min-width:190px"><select class="form-select form-select-sm" id="kesFilterKelasPrestasi" onchange="kesFilterRiwayatAdmin('prestasi')"><option value="">Semua Kelas</option></select></div></div><div id="kesAdminListPrestasi"></div></div></div>
@@ -2828,7 +2848,6 @@
   <div class="card shadow-sm border-0 mb-3" style="border-top:4px solid #214cff!important;border-radius:16px"><div class="card-body py-3 d-flex align-items-center justify-content-between flex-wrap gap-2"><div><h4 class="fw-bold mb-1" style="color:#17336c"><i class="bi bi-journal-check me-2"></i>Kurikulum</h4><div class="text-muted small">Rekapitulasi kehadiran guru dan peserta didik.</div></div><span class="badge rounded-pill text-bg-primary">Tahun Pelajaran Aktif</span></div></div>
   <ul class="nav nav-pills mb-3 gap-2 flex-nowrap overflow-auto" id="kurikulumAttendanceTabs" role="tablist">
     <li class="nav-item" role="presentation"><button class="nav-link active" id="kurikulumGuruTab" data-bs-toggle="pill" data-bs-target="#kurikulumGuruPane" type="button" role="tab" aria-controls="kurikulumGuruPane" aria-selected="true" onclick="loadKurikulumTab('guru')"><i class="bi bi-person-vcard me-1"></i>Rekap Kehadiran Guru</button></li>
-    <li class="nav-item" role="presentation"><button class="nav-link" id="kurikulumSiswaTab" data-bs-toggle="pill" data-bs-target="#kurikulumSiswaPane" type="button" role="tab" aria-controls="kurikulumSiswaPane" aria-selected="false" onclick="loadKurikulumTab('siswa')"><i class="bi bi-people me-1"></i>Rekap Kehadiran Siswa</button></li>
   </ul>
   <div class="tab-content" id="kurikulumAttendanceContent">
     <div class="tab-pane fade show active" id="kurikulumGuruPane" role="tabpanel" aria-labelledby="kurikulumGuruTab">
@@ -2838,26 +2857,7 @@
 <div class="guru-qr-legend mt-3 attendance-legend-horizontal"><div class="guru-qr-legend-title"><i class="bi bi-info-circle-fill me-2"></i>Keterangan Simbol &amp; Status</div><div class="attendance-legend-items"><span><i class="guru-status-mark is-missing">✓</i>Belum Absen</span><span><i class="guru-status-mark is-ontime">✓</i>Tepat Waktu</span><span><i class="guru-status-mark is-late">✓</i>Terlambat</span><span><i class="guru-status-mark is-home-ontime">✓</i>Pulang Tepat Waktu</span><span><i class="guru-status-mark is-early">✓</i>Pulang Awal</span><span><i class="guru-status-mark is-leave">✓</i>Izin</span><span><i class="guru-status-mark is-sick">✓</i>Sakit</span></div><div class="small text-muted mt-2">Catatan: Status Izin/Sakit menggantikan kategori Belum Absen pada tanggal yang sama. Simbol centang menunjukkan kategori yang berlaku untuk guru tersebut.</div></div>
 </div></div>
     </div>
-    <div class="tab-pane fade" id="kurikulumSiswaPane" role="tabpanel" aria-labelledby="kurikulumSiswaTab">
-      <div class="card border-0 shadow-sm rounded-4 mt-4 student-qr-table-card">
-  <div class="card-body p-3 p-md-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-      <div><div class="d-flex flex-wrap align-items-center gap-2"><h5 class="fw-bold mb-1"><i class="bi bi-table me-2"></i>Rekap Kehadiran Siswa</h5><span class="sqr-total-badge">Total Siswa <strong id="sqrTotalSiswa">0 (0,00%)</strong></span></div><div class="small text-muted">Ringkasan status kehadiran siswa pada periode yang dipilih.</div></div>
-      <div class="d-flex flex-wrap gap-2 align-items-end">
-        <div id="sqrDailyDateWrap"><label class="form-label small mb-1" for="studentAttendanceDate">Tanggal</label><input class="form-control form-control-sm" id="studentAttendanceDate" type="date" onchange="loadRekapStatusKehadiranSiswa()"/></div>
-        <div id="sqrMonthlyDateWrap" class="d-none"><label class="form-label small mb-1" for="studentAttendanceMonth">Bulan</label><input class="form-control form-control-sm" id="studentAttendanceMonth" type="month" onchange="loadRekapStatusKehadiranSiswa()"/></div>
-        <div class="btn-group btn-group-sm sqr-period-switch" role="group" aria-label="Jenis rekap">
-          <button class="btn btn-warning active" id="sqrDailyBtn" type="button" onclick="setStudentQrReportMode('daily')">Rekap Harian</button>
-          <button class="btn btn-outline-warning" id="sqrMonthlyBtn" type="button" onclick="setStudentQrReportMode('monthly')">Rekap Bulanan</button>
-        </div>
-        <button class="btn btn-outline-danger btn-sm" type="button" onclick="exportAbsensiQrPdf('siswa')"><i class="bi bi-file-earmark-pdf me-1"></i>Export PDF</button>
-        <button class="btn btn-outline-warning btn-sm" type="button" onclick="loadRekapStatusKehadiranSiswa()"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
-      </div>
-    </div>
-    <div class="table-search-toolbar no-print" data-table-search="studentAttendanceSummaryBody"><div class="input-group input-group-sm table-search-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" data-table-search-input="studentAttendanceSummaryBody" placeholder="Cari nama siswa atau NISN..." aria-label="Cari nama siswa atau NISN..."></div><span class="table-search-count small text-muted" data-table-search-count="studentAttendanceSummaryBody"></span></div><div class="table-responsive"><table class="table table-bordered table-sm align-middle text-center mb-0" id="studentAttendanceSummaryTable"><thead><tr id="studentAttendanceSummaryHead"><th class="sqr-total-spacer" colspan="2"></th><th class="sqr-total-cell sqr-missing"><strong id="sqrTotalBelum">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-present"><strong id="sqrTotalHadir">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-late"><strong id="sqrTotalTerlambat">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-leave"><strong id="sqrTotalIzin">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-sick"><strong id="sqrTotalSakit">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-alpha"><strong id="sqrTotalAlpha">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-home"><strong id="sqrTotalPulangTepat">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-early"><strong id="sqrTotalPulangAwal">0 (0,00%)</strong></th></tr><tr><th>NISN</th><th>Nama Siswa</th><th>Belum Absen</th><th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Alpha</th><th>Pulang Tepat Waktu</th><th>Pulang Awal</th></tr></thead><tbody id="studentAttendanceSummaryBody"><tr><td colspan="10" class="text-muted">Pilih tanggal atau tekan Refresh.</td></tr></tbody></table></div>
-    <div class="sqr-legend mt-3 attendance-legend-horizontal"><div class="fw-bold mb-2"><i class="bi bi-info-circle-fill me-2"></i>Keterangan Simbol &amp; Status</div><div class="attendance-legend-items"><span><i class="sqr-status-mark is-missing">✓</i>Belum Absen</span><span><i class="sqr-status-mark is-present">✓</i>Hadir</span><span><i class="sqr-status-mark is-late">✓</i>Terlambat</span><span><i class="sqr-status-mark is-leave">✓</i>Izin</span><span><i class="sqr-status-mark is-sick">✓</i>Sakit</span><span><i class="sqr-status-mark is-alpha">✓</i>Alpha</span><span><i class="sqr-status-mark is-home">✓</i>Pulang Tepat Waktu</span><span><i class="sqr-status-mark is-early">✓</i>Pulang Awal</span></div><div class="small text-muted mt-2">Rekap bulanan menampilkan akumulasi status pada hari efektif di bulan yang dipilih. Pulang Awal dihitung untuk siswa yang sudah absen masuk tetapi belum tercatat QR Pulang atau pulang sebelum batas waktu.</div></div>
-  </div>
-</div>
+
     </div>
   </div>
 </div>
@@ -3438,7 +3438,7 @@
     // Kartu pemindai tetap tersedia bagi pengguna non-Administrator yang memiliki izin menu.
     var isAdministratorSession = String(res.role || '').trim().toLowerCase() === 'administrator';
     var guruQrRecapCard = document.querySelector('#sec-kurikulum .guru-qr-table-card');
-    var siswaQrRecapCard = document.querySelector('#sec-kurikulum .student-qr-table-card');
+    var siswaQrRecapCard = document.querySelector('#sec-kesiswaan .student-qr-table-card');
     if (guruQrRecapCard) guruQrRecapCard.classList.toggle('d-none', !isAdministratorSession);
     if (siswaQrRecapCard) siswaQrRecapCard.classList.toggle('d-none', !isAdministratorSession);
     var permitCard = document.getElementById('studentPermitCard');
@@ -4110,7 +4110,8 @@
     if (targetKey === 'absensiPembiasaan') loadAbsensiPembiasaanPage();
     if (targetKey === 'absensiQr') { updateQrAttendanceClock(); setQrAttendanceMode((document.getElementById('qrAttendanceMode')||{}).value||'masuk'); }
     if (targetKey === 'absensiGuruQr') { loadGuruLeaveOptions(); updateGuruQrMode(); }
-    if (targetKey === 'kurikulum') { if (isAdminUser()) { var gd=document.getElementById('guruAttendanceDate'); if(gd && !gd.value) gd.value=getLocalTodayStr(); var gm=document.getElementById('guruAttendanceMonth'); if(gm && !gm.value) gm.value=getLocalTodayStr().slice(0,7); var sd=document.getElementById('studentAttendanceDate'); if(sd&&!sd.value)sd.value=getLocalTodayStr(); var sm=document.getElementById('studentAttendanceMonth'); if(sm&&!sm.value)sm.value=getLocalTodayStr().slice(0,7); loadKurikulumTab(window.kurikulumCurrentTab||'guru'); } }
+    if (targetKey === 'kurikulum') { if (isAdminUser()) { var gd=document.getElementById('guruAttendanceDate'); if(gd && !gd.value) gd.value=getLocalTodayStr(); var gm=document.getElementById('guruAttendanceMonth'); if(gm && !gm.value) gm.value=getLocalTodayStr().slice(0,7); loadKurikulumTab('guru'); } }
+    if (targetKey === 'kesiswaan' && isAdminUser()) { var sd=document.getElementById('studentAttendanceDate'); if(sd&&!sd.value)sd.value=getLocalTodayStr(); var sm=document.getElementById('studentAttendanceMonth'); if(sm&&!sm.value)sm.value=getLocalTodayStr().slice(0,7); var recapTabBtn=document.getElementById('kesTabRekapSiswaBtn'); if(recapTabBtn && window.bootstrap && bootstrap.Tab) bootstrap.Tab.getOrCreateInstance(recapTabBtn).show(); setTimeout(loadRekapStatusKehadiranSiswa, 100); }
     if (targetKey === 'bimbinganKonseling') { loadKesiswaanData(); }
     if (targetKey === 'pengumuman') loadPengumuman();
     if (targetKey === 'profil' && schoolMap) {
@@ -5347,22 +5348,12 @@
 
   var kurikulumCurrentTab = 'guru';
   function loadKurikulumTab(kind) {
-    kind = kind === 'siswa' ? 'siswa' : 'guru';
-    kurikulumCurrentTab = kind;
+    // Kurikulum hanya memuat rekap kehadiran guru.
+    kurikulumCurrentTab = 'guru';
     if (!isAdminUser()) return;
-    if (kind === 'guru') {
-      var btnG=document.getElementById('kurikulumGuruTab');
-      if(btnG && window.bootstrap && bootstrap.Tab) bootstrap.Tab.getOrCreateInstance(btnG).show();
-      var d=document.getElementById('guruAttendanceDate'),m=document.getElementById('guruAttendanceMonth');
-      if(d&&!d.value)d.value=getLocalTodayStr(); if(m&&!m.value)m.value=getLocalTodayStr().slice(0,7);
-      loadRekapStatusKehadiranGuru();
-    } else {
-      var btnS=document.getElementById('kurikulumSiswaTab');
-      if(btnS && window.bootstrap && bootstrap.Tab) bootstrap.Tab.getOrCreateInstance(btnS).show();
-      var d2=document.getElementById('studentAttendanceDate'),m2=document.getElementById('studentAttendanceMonth');
-      if(d2&&!d2.value)d2.value=getLocalTodayStr(); if(m2&&!m2.value)m2.value=getLocalTodayStr().slice(0,7);
-      loadRekapStatusKehadiranSiswa();
-    }
+    var d=document.getElementById('guruAttendanceDate'),m=document.getElementById('guruAttendanceMonth');
+    if(d&&!d.value)d.value=getLocalTodayStr(); if(m&&!m.value)m.value=getLocalTodayStr().slice(0,7);
+    loadRekapStatusKehadiranGuru();
   }
 
   var guruQrReportMode='daily';
@@ -5405,6 +5396,7 @@
     if(monthly)runner.getRekapStatusKehadiranGuruBulanan(period);else runner.getRekapStatusKehadiranGuru(period);
   }
 
+  document.addEventListener('DOMContentLoaded', function(){ var recapBtn=document.getElementById('kesTabRekapSiswaBtn'); if(recapBtn){recapBtn.addEventListener('shown.bs.tab', function(){setTimeout(loadRekapStatusKehadiranSiswa, 30);});} });
   var studentQrReportMode='daily';
   function setStudentQrReportMode(mode){
     studentQrReportMode=mode==='monthly'?'monthly':'daily';
@@ -5419,7 +5411,7 @@
   }
   function loadRekapStatusKehadiranSiswa(){
     if (!isAdminUser()) return;
-    var kurikulumPage=document.getElementById('sec-kurikulum'); if(!kurikulumPage || kurikulumPage.classList.contains('d-none')) return;
+    var kesiswaanPage=document.getElementById('sec-kesiswaan'), recapTab=document.getElementById('kesTabRekapSiswa'); if(!kesiswaanPage || kesiswaanPage.classList.contains('d-none') || !recapTab || !recapTab.classList.contains('active')) return;
     var dateEl=document.getElementById('studentAttendanceDate'),monthEl=document.getElementById('studentAttendanceMonth'),body=document.getElementById('studentAttendanceSummaryBody');if(!body)return;
     var monthly=studentQrReportMode==='monthly',period=monthly?((monthEl&&monthEl.value)||getLocalTodayStr().slice(0,7)):((dateEl&&dateEl.value)||getLocalTodayStr());
     body.innerHTML='<tr><td colspan="10">Memuat rekap...</td></tr>';
