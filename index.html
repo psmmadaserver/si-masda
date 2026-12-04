@@ -5869,7 +5869,8 @@
           html += '<td class="text-end">' + formatRupiah(tarif) + '</td>';
           html += '<td class="text-center">' + hariTransport + ' hari</td>';
           html += '<td class="text-end">' + formatRupiah(transport) + '</td>';
-          html += '<td class="text-end">' + formatRupiah(jabatan) + '</td>';
+          var honorNipKey = encodeURIComponent(String(item.nip || ''));
+          html += '<td class="text-end" style="min-width:170px"><div class="input-group input-group-sm justify-content-end"><span class="input-group-text">Rp</span><input type="number" min="0" step="1" class="form-control text-end honor-jabatan-input" id="honorJabatan_'+honorNipKey+'" value="'+jabatan+'" aria-label="Tunjangan jabatan '+honorSlipEscape_(item.nama||item.nip)+'" style="max-width:115px"><button type="button" class="btn btn-outline-primary" title="Simpan dan sinkronkan ke Master Guru" onclick="simpanTjJabatanDariHonor(decodeURIComponent(\''+honorNipKey+'\'))"><i class="bi bi-save"></i></button></div></td>';
           html += '<td class="text-end fw-bold text-dark">' + formatRupiah(total) + '</td><td style="min-width:150px;height:48px"></td>';
           html += '<td class="text-center">'+(sudahDibayar?'<span class="badge bg-success-subtle text-success d-block mb-1">Sudah Dibayar</span><small class="text-muted d-block mb-1">'+(item.pembayaran.tanggal||'')+'</small>':'<button type="button" class="btn btn-sm btn-outline-success mb-1" onclick="konfirmasiBayarHonorGuru(\''+encodeURIComponent(String(item.nip||''))+ '\')"><i class="bi bi-check2-circle me-1"></i>Bayar</button>')+'<button type="button" class="btn btn-sm btn-outline-secondary d-block mx-auto" title="Cetak slip guru ini" onclick="printHonorSlipByNip(decodeURIComponent(\'' + encodeURIComponent(String(item.nip || '')) + '\'))"><i class="bi bi-printer-fill"></i></button></td></tr>';
         });
@@ -5882,6 +5883,27 @@
     });
     if (isGuru) runner.getHonorGuruSaya(bulanTahun, currentUser.username);
     else runner.getRekapHonorGuru(bulanTahun);
+  }
+
+  // Simpan perubahan Tj. Jabatan dari tabel Honor ke satu kolom Master Guru.
+  function simpanTjJabatanDariHonor(nip) {
+    if (!isAdminUser()) { appNotify('Hanya Administrator yang dapat mengubah tunjangan jabatan.', 'error'); return; }
+    var key = encodeURIComponent(String(nip || ''));
+    var input = document.getElementById('honorJabatan_' + key);
+    if (!input) { appNotify('Kolom nominal tunjangan tidak ditemukan.', 'error'); return; }
+    var nominal = Number(input.value);
+    if (!isFinite(nominal) || nominal < 0 || input.value.trim() === '') { appNotify('Masukkan nominal tunjangan jabatan yang valid (nol atau lebih).', 'warning'); input.focus(); return; }
+    var button = input.parentElement.querySelector('button');
+    if (button) { button.disabled = true; button.innerHTML = '<span class="spinner-border spinner-border-sm"></span>'; }
+    google.script.run.withFailureHandler(function(err) {
+      if (button) { button.disabled = false; button.innerHTML = '<i class="bi bi-save"></i>'; }
+      appNotify('Gagal menyimpan tunjangan jabatan: ' + (err && err.message ? err.message : err), 'error');
+    }).withSuccessHandler(function(message) {
+      appNotify(message || 'Tunjangan jabatan berhasil disimpan.', 'success');
+      // Muat ulang rekap dari Master Guru agar nilai dan Total Honor selalu sinkron.
+      loadMasterData();
+      loadHonorGuru();
+    }).simpanTunjanganJabatanGuru(nip, nominal);
   }
 
   function renderTeacherHonorDashboard(item, bulanTahun) {
