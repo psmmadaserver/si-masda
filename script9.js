@@ -2587,7 +2587,7 @@
           html += '<td class="text-center">' + hariTransport + ' hari</td>';
           html += '<td class="text-end">' + formatRupiah(transport) + '</td>';
           var honorNipKey = encodeURIComponent(String(item.nip || ''));
-          html += '<td class="text-end" style="min-width:170px"><div class="input-group input-group-sm justify-content-end"><span class="input-group-text">Rp</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="Nominal" class="form-control text-end honor-jabatan-input" id="honorJabatan_'+honorNipKey+'" value="'+(jabatan>0?jabatan.toLocaleString('id-ID'):'')+'" oninput="formatNominalTjJabatan(this)" aria-label="Tunjangan jabatan '+honorSlipEscape_(item.nama||item.nip)+'" style="max-width:115px"><button type="button" class="btn btn-outline-primary" title="Simpan dan sinkronkan ke Master Guru" onclick="simpanTjJabatanDariHonor(decodeURIComponent(\''+honorNipKey+'\'))"><i class="bi bi-save"></i></button></div></td>';
+          html += '<td class="text-end" style="min-width:170px"><div class="input-group input-group-sm justify-content-end"><span class="input-group-text">Rp</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="Nominal" class="form-control text-end honor-jabatan-input" id="honorJabatan_'+honorNipKey+'" value="'+(jabatan>0?jabatan.toLocaleString('id-ID'):'')+'" oninput="formatNominalTjJabatan(this)" aria-label="Tunjangan jabatan '+honorSlipEscape_(item.nama||item.nip)+'" style="max-width:115px"><button type="button" class="btn btn-outline-primary" title="Simpan dan sinkronkan ke Master Guru" onclick="simpanTjJabatanDariHonor(decodeURIComponent(\''+honorNipKey+'\'))"><i class="bi bi-save"></i></button><button type="button" class="btn btn-outline-danger" title="Hapus tunjangan guru ini" onclick="hapusTjJabatanSatuGuru(decodeURIComponent(\''+honorNipKey+'\'))"><i class="bi bi-trash"></i></button></div></td>';
           html += '<td class="text-end fw-bold text-dark">' + formatRupiah(total) + '</td><td style="min-width:150px;height:48px"></td>';
           html += '<td class="text-center">'+(sudahDibayar?'<span class="badge bg-success-subtle text-success d-block mb-1">Sudah Dibayar</span><small class="text-muted d-block mb-1">'+(item.pembayaran.tanggal||'')+'</small>':'<button type="button" class="btn btn-sm btn-outline-success mb-1" onclick="konfirmasiBayarHonorGuru(\''+encodeURIComponent(String(item.nip||''))+ '\')"><i class="bi bi-check2-circle me-1"></i>Bayar</button>')+'<button type="button" class="btn btn-sm btn-outline-secondary d-block mx-auto" title="Cetak slip guru ini" onclick="printHonorSlipByNip(decodeURIComponent(\'' + encodeURIComponent(String(item.nip || '')) + '\'))"><i class="bi bi-printer-fill"></i></button></td></tr>';
         });
@@ -2629,6 +2629,57 @@
       loadMasterData();
       loadHonorGuru();
     }).simpanTunjanganJabatanGuru(nip, nominal);
+  }
+
+  // Hapus tunjangan satu guru: nilai Master Guru dikosongkan secara numerik (0).
+  function hapusTjJabatanSatuGuru(nip) {
+    if (!isAdminUser()) { appNotify('Hanya Administrator yang dapat mengubah tunjangan jabatan.', 'error'); return; }
+    if (!confirm('Hapus nominal Tj Jabatan / Bulan guru ini? Nilai pada Master Guru juga akan menjadi 0.')) return;
+    google.script.run.withFailureHandler(function(err) {
+      appNotify('Gagal menghapus tunjangan: ' + (err && err.message ? err.message : err), 'error');
+    }).withSuccessHandler(function(message) {
+      appNotify(message || 'Tunjangan jabatan berhasil dihapus.', 'success');
+      loadMasterData(); loadHonorGuru();
+    }).simpanTunjanganJabatanGuru(nip, 0);
+  }
+
+  // Simpan semua nilai yang sedang tampil pada tabel, termasuk input kosong sebagai 0.
+  function simpanSemuaTjJabatan() {
+    if (!isAdminUser()) { appNotify('Hanya Administrator yang dapat mengubah tunjangan jabatan.', 'error'); return; }
+    var inputs = Array.prototype.slice.call(document.querySelectorAll('#tblHonor .honor-jabatan-input'));
+    if (!inputs.length) { appNotify('Belum ada data honor untuk disimpan.', 'warning'); return; }
+    var data = inputs.map(function(input) {
+      var nip = decodeURIComponent(input.id.replace(/^honorJabatan_/, ''));
+      var digits = String(input.value || '').replace(/\D/g, '');
+      return { nip: nip, nominal: digits === '' ? 0 : Number(digits) };
+    });
+    if (data.some(function(x){ return !x.nip || !isFinite(x.nominal) || x.nominal < 0; })) { appNotify('Ada nominal atau identitas guru yang tidak valid.', 'warning'); return; }
+    var btn = document.querySelector('#honorJabatanBulkActions button.btn-primary');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Menyimpan...'; }
+    google.script.run.withFailureHandler(function(err) {
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-save me-1"></i>Simpan Semua'; }
+      appNotify('Gagal menyimpan semua tunjangan: ' + (err && err.message ? err.message : err), 'error');
+    }).withSuccessHandler(function(message) {
+      appNotify(message || 'Semua tunjangan jabatan berhasil disimpan.', 'success');
+      loadMasterData(); loadHonorGuru();
+    }).simpanBanyakTunjanganJabatanGuru(data);
+  }
+
+  function hapusSemuaTjJabatan() {
+    if (!isAdminUser()) { appNotify('Hanya Administrator yang dapat mengubah tunjangan jabatan.', 'error'); return; }
+    var inputs = Array.prototype.slice.call(document.querySelectorAll('#tblHonor .honor-jabatan-input'));
+    if (!inputs.length) { appNotify('Belum ada data honor untuk dihapus.', 'warning'); return; }
+    if (!confirm('Hapus seluruh nominal Tj Jabatan / Bulan untuk ' + inputs.length + ' guru? Nilai Tj. Jabatan di Master Guru juga akan menjadi 0.')) return;
+    var data = inputs.map(function(input) { return { nip: decodeURIComponent(input.id.replace(/^honorJabatan_/, '')), nominal: 0 }; });
+    var btn = document.querySelector('#honorJabatanBulkActions button.btn-outline-danger');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Menghapus...'; }
+    google.script.run.withFailureHandler(function(err) {
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-trash me-1"></i>Hapus Semua'; }
+      appNotify('Gagal menghapus semua tunjangan: ' + (err && err.message ? err.message : err), 'error');
+    }).withSuccessHandler(function(message) {
+      appNotify(message || 'Semua tunjangan jabatan berhasil dihapus.', 'success');
+      loadMasterData(); loadHonorGuru();
+    }).simpanBanyakTunjanganJabatanGuru(data);
   }
 
   function renderTeacherHonorDashboard(item, bulanTahun) {
