@@ -2228,7 +2228,7 @@
 </div>
 <button class="btn btn-outline-danger btn-sm" onclick="exportPdfGuru()" type="button"><i class="bi bi-file-pdf me-1"></i> PDF</button>
 </div>
-<div class="table-responsive">
+<div class="table-search-toolbar no-print" data-table-search="tblMasterGuru"><div class="input-group input-group-sm table-search-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" data-table-search-input="tblMasterGuru" placeholder="Cari nama guru atau NIP..." aria-label="Cari nama guru atau NIP..."></div><span class="table-search-count small text-muted" data-table-search-count="tblMasterGuru"></span></div><div class="table-responsive">
 <table class="table table-bordered align-middle">
 <thead class="table-light"><tr><th>Foto</th><th>NIP</th><th>Nama Lengkap</th><th>No. HP</th><th>Mata Pelajaran</th><th>Tarif/Jam</th><th>Tj. Transport</th><th>Tj. Jabatan</th><th>Jabatan</th><th>Status Sertifikasi</th><th>Username</th><th>Password Awal</th><th style="width: 110px;">Aksi</th></tr></thead>
 <tbody id="tblMasterGuru"></tbody>
@@ -2264,7 +2264,7 @@
 </div>
 <button class="btn btn-outline-danger btn-sm" onclick="exportPdfSiswa()" type="button"><i class="bi bi-file-pdf me-1"></i> PDF</button>
 </div>
-<div class="table-responsive">
+<div class="table-search-toolbar no-print" data-table-search="tblMasterSiswa"><div class="input-group input-group-sm table-search-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" data-table-search-input="tblMasterSiswa" placeholder="Cari nama siswa, NISN, atau kelas..." aria-label="Cari nama siswa, NISN, atau kelas..."></div><span class="table-search-count small text-muted" data-table-search-count="tblMasterSiswa"></span></div><div class="table-responsive">
 <table class="table table-bordered align-middle">
 <thead class="table-light"><tr><th style="width:64px">Foto</th><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th>JK</th><th>No HP Wali</th><th>ID Card</th><th style="width: 150px;">Aksi</th></tr></thead>
 <tbody id="tblMasterSiswa"></tbody>
@@ -2536,7 +2536,7 @@
 </div>
 <div class="card p-3 p-md-4 shadow-sm border-0">
 <small class="text-muted mb-2 d-block">* Tampilan awal memuat <b>Semua Kelas</b> (urut kelas dan nama A–Z). Centang = <b>Hadir</b>, Kosong = <b>Bolos</b></small>
-<div class="table-responsive">
+<div class="table-search-toolbar no-print" data-table-search="tblAbsensi"><div class="input-group input-group-sm table-search-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" data-table-search-input="tblAbsensi" placeholder="Cari nama siswa, NISN, atau kelas..." aria-label="Cari nama siswa, NISN, atau kelas..."></div><span class="table-search-count small text-muted" data-table-search-count="tblAbsensi"></span></div><div class="table-responsive">
 <table class="table table-hover align-middle">
 <thead class="table-light">
 <tr>
@@ -2566,7 +2566,7 @@
 </div>
 <div class="card p-3 shadow-sm border-0">
 <div class="small text-muted mb-2">Pilih salah satu status pada setiap jenis sholat: <b>Ya</b> atau <b>Tidak</b>. Kedua pilihan saling eksklusif sehingga satu siswa tidak dapat memiliki dua status sekaligus. Setiap perubahan status disimpan dan notifikasi WhatsApp dikirim ke wali.</div>
-<div class="table-responsive"><table class="table table-hover align-middle"><thead class="table-light"><tr><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th class="text-center">Sholat Dhuha</th><th class="text-center">Sholat Dzuhur</th></tr></thead><tbody id="tblAbsensiPembiasaan"><tr><td class="text-center text-muted" colspan="5">Memuat data...</td></tr></tbody></table></div>
+<div class="table-search-toolbar no-print" data-table-search="tblAbsensiPembiasaan"><div class="input-group input-group-sm table-search-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" data-table-search-input="tblAbsensiPembiasaan" placeholder="Cari nama siswa, NISN, atau kelas..." aria-label="Cari nama siswa, NISN, atau kelas..."></div><span class="table-search-count small text-muted" data-table-search-count="tblAbsensiPembiasaan"></span></div><div class="table-responsive"><table class="table table-hover align-middle"><thead class="table-light"><tr><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th class="text-center">Sholat Dhuha</th><th class="text-center">Sholat Dzuhur</th></tr></thead><tbody id="tblAbsensiPembiasaan"><tr><td class="text-center text-muted" colspan="5">Memuat data...</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -2587,7 +2587,7 @@
   <div class="col-6 col-xl-3"><div class="bend-summary-card bend-card-red"><div class="bend-card-icon"><i class="bi bi-x-circle-fill"></i></div><div class="bend-card-content"><small>Belum Dibayar</small><div class="bend-card-value" id="bendBelumDibayar">Rp 0</div></div><span class="bend-card-wave"></span></div></div>
   <div class="col-6 col-xl-3"><div class="bend-summary-card bend-card-purple"><div class="bend-card-icon"><i class="bi bi-people-fill"></i></div><div class="bend-card-content"><small>Jumlah Tagihan Siswa</small><div class="bend-card-value" id="bendJumlahSiswa">0 Siswa</div></div><span class="bend-card-wave"></span></div></div>
  </div>
- <div class="card border-0 shadow-sm p-3"><div class="table-responsive"><table class="table table-hover table-sm align-middle"><thead class="text-white" style="background:linear-gradient(90deg,#1764ed,#08b7d1)"><tr id="theadBendahara"><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th>Jenis Pembayaran</th><th>Tagihan</th><th>Dibayar</th><th>Sisa</th><th>Status</th><th class="no-print">Aksi</th></tr></thead><tbody id="tblBendahara"><tr><td colspan="9" class="text-center text-muted">Memuat data...</td></tr></tbody></table></div></div>
+ <div class="card border-0 shadow-sm p-3"><div class="table-search-toolbar no-print" data-table-search="tblBendahara"><div class="input-group input-group-sm table-search-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" data-table-search-input="tblBendahara" placeholder="Cari nama siswa, NISN, atau kelas..." aria-label="Cari nama siswa, NISN, atau kelas..."></div><span class="table-search-count small text-muted" data-table-search-count="tblBendahara"></span></div><div class="table-responsive"><table class="table table-hover table-sm align-middle"><thead class="text-white" style="background:linear-gradient(90deg,#1764ed,#08b7d1)"><tr id="theadBendahara"><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th>Jenis Pembayaran</th><th>Tagihan</th><th>Dibayar</th><th>Sisa</th><th>Status</th><th class="no-print">Aksi</th></tr></thead><tbody id="tblBendahara"><tr><td colspan="9" class="text-center text-muted">Memuat data...</td></tr></tbody></table></div></div>
 </div>
  </div>
 <div class="modal fade" id="modalTagihanBendahara" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold">Tambah Tagihan Pembayaran</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="mb-2"><label class="form-label small">Jenis Pembayaran</label><select id="bendJenisBaru" class="form-select"><option value="">Memuat jenis pembayaran...</option></select></div><div class="mb-2"><label class="form-label small">Kelas</label><select id="bendKelasBaru" class="form-select"><option value="">Semua Kelas</option></select><div class="form-text">Pilih Semua Kelas untuk membuat tagihan bagi seluruh siswa aktif di Data Master.</div></div><div class="mb-2"><label class="form-label small">Nominal Tagihan (Rp)</label><input id="bendNominalBaru" type="number" min="1" class="form-control" placeholder="Contoh: 150000"></div><div class="mb-2"><label class="form-label small">Tahun Ajaran</label><input id="bendTahunAjaran" class="form-control" placeholder="2026/2027"></div><div><label class="form-label small">Keterangan (opsional)</label><input id="bendKeteranganBaru" class="form-control"></div></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button><button class="btn btn-success" onclick="simpanTagihanBendaharaUI()">Buat Tagihan</button></div></div></div></div>
@@ -2834,7 +2834,7 @@
     <div class="tab-pane fade show active" id="kurikulumGuruPane" role="tabpanel" aria-labelledby="kurikulumGuruTab">
       <div class="card border-0 shadow-sm rounded-4 mb-4 guru-qr-table-card"><div class="card-body p-3 p-md-4">
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"><div><div class="d-flex flex-wrap align-items-center gap-2"><h5 class="fw-bold mb-1"><i class="bi bi-table me-2"></i>Rekap Kehadiran Guru</h5><span class="gq-total-guru-badge">Total Guru <strong id="gqTotalGuru">0 (0%)</strong></span></div><div class="small text-muted">Ringkasan status kehadiran seluruh guru pada tanggal yang dipilih.</div></div><div class="d-flex flex-wrap gap-2 align-items-end"><div id="gqDailyDateWrap"><label class="form-label small mb-1" for="guruAttendanceDate">Tanggal</label><input class="form-control form-control-sm" id="guruAttendanceDate" onchange="loadRekapStatusKehadiranGuru()" type="date"/></div><div id="gqMonthlyDateWrap" class="d-none"><label class="form-label small mb-1" for="guruAttendanceMonth">Bulan</label><input class="form-control form-control-sm" id="guruAttendanceMonth" onchange="loadRekapStatusKehadiranGuru()" type="month"/></div><div class="btn-group btn-group-sm gq-period-switch" role="group" aria-label="Jenis rekap"><button class="btn btn-primary active" id="gqDailyBtn" type="button" onclick="setGuruQrReportMode('daily')">Rekap Harian</button><button class="btn btn-outline-primary" id="gqMonthlyBtn" type="button" onclick="setGuruQrReportMode('monthly')">Rekap Bulanan</button></div><button class="btn btn-outline-danger btn-sm" onclick="exportAbsensiQrPdf('guru')" type="button"><i class="bi bi-file-earmark-pdf me-1"></i>Export PDF</button><button class="btn btn-outline-primary btn-sm" onclick="loadRekapStatusKehadiranGuru()" type="button"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button></div></div>
-<div class="table-responsive"><table class="table table-bordered table-sm align-middle text-center" id="guruAttendanceSummaryTable"><thead class="table-primary"><tr id="guruAttendanceSummaryHead"><th class="gq-total-spacer" colspan="2" aria-label="Ringkasan total guru ditampilkan di samping judul"></th><th class="gq-total-cell gq-total-missing"><strong id="gqTotalBelum">0 (0%)</strong></th><th class="gq-total-cell gq-total-ontime"><strong id="gqTotalTepat">0 (0%)</strong></th><th class="gq-total-cell gq-total-late"><strong id="gqTotalTerlambat">0 (0%)</strong></th><th class="gq-total-cell gq-total-home"><strong id="gqTotalPulangTepat">0 (0%)</strong></th><th class="gq-total-cell gq-total-early"><strong id="gqTotalPulangAwal">0 (0%)</strong></th><th class="gq-total-cell gq-total-leave"><strong id="gqTotalIzin">0 (0%)</strong></th><th class="gq-total-cell gq-total-sick"><strong id="gqTotalSakit">0 (0%)</strong></th></tr><tr><th>NIP</th><th>Nama Guru</th><th>Belum Absen</th><th>Tepat Waktu</th><th>Terlambat</th><th>PT. Waktu</th><th>P. Awal</th><th>Izin</th><th>Sakit</th></tr></thead><tbody id="guruAttendanceSummaryBody"><tr><td class="text-muted" colspan="9">Pilih tanggal atau tekan Refresh.</td></tr></tbody><tfoot id="guruAttendanceSummaryFoot"></tfoot></table></div>
+<div class="table-search-toolbar no-print" data-table-search="guruAttendanceSummaryBody"><div class="input-group input-group-sm table-search-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" data-table-search-input="guruAttendanceSummaryBody" placeholder="Cari nama guru atau NIP..." aria-label="Cari nama guru atau NIP..."></div><span class="table-search-count small text-muted" data-table-search-count="guruAttendanceSummaryBody"></span></div><div class="table-responsive"><table class="table table-bordered table-sm align-middle text-center" id="guruAttendanceSummaryTable"><thead class="table-primary"><tr id="guruAttendanceSummaryHead"><th class="gq-total-spacer" colspan="2" aria-label="Ringkasan total guru ditampilkan di samping judul"></th><th class="gq-total-cell gq-total-missing"><strong id="gqTotalBelum">0 (0%)</strong></th><th class="gq-total-cell gq-total-ontime"><strong id="gqTotalTepat">0 (0%)</strong></th><th class="gq-total-cell gq-total-late"><strong id="gqTotalTerlambat">0 (0%)</strong></th><th class="gq-total-cell gq-total-home"><strong id="gqTotalPulangTepat">0 (0%)</strong></th><th class="gq-total-cell gq-total-early"><strong id="gqTotalPulangAwal">0 (0%)</strong></th><th class="gq-total-cell gq-total-leave"><strong id="gqTotalIzin">0 (0%)</strong></th><th class="gq-total-cell gq-total-sick"><strong id="gqTotalSakit">0 (0%)</strong></th></tr><tr><th>NIP</th><th>Nama Guru</th><th>Belum Absen</th><th>Tepat Waktu</th><th>Terlambat</th><th>PT. Waktu</th><th>P. Awal</th><th>Izin</th><th>Sakit</th></tr></thead><tbody id="guruAttendanceSummaryBody"><tr><td class="text-muted" colspan="9">Pilih tanggal atau tekan Refresh.</td></tr></tbody><tfoot id="guruAttendanceSummaryFoot"></tfoot></table></div>
 <div class="guru-qr-legend mt-3 attendance-legend-horizontal"><div class="guru-qr-legend-title"><i class="bi bi-info-circle-fill me-2"></i>Keterangan Simbol &amp; Status</div><div class="attendance-legend-items"><span><i class="guru-status-mark is-missing">✓</i>Belum Absen</span><span><i class="guru-status-mark is-ontime">✓</i>Tepat Waktu</span><span><i class="guru-status-mark is-late">✓</i>Terlambat</span><span><i class="guru-status-mark is-home-ontime">✓</i>Pulang Tepat Waktu</span><span><i class="guru-status-mark is-early">✓</i>Pulang Awal</span><span><i class="guru-status-mark is-leave">✓</i>Izin</span><span><i class="guru-status-mark is-sick">✓</i>Sakit</span></div><div class="small text-muted mt-2">Catatan: Status Izin/Sakit menggantikan kategori Belum Absen pada tanggal yang sama. Simbol centang menunjukkan kategori yang berlaku untuk guru tersebut.</div></div>
 </div></div>
     </div>
@@ -2854,7 +2854,7 @@
         <button class="btn btn-outline-warning btn-sm" type="button" onclick="loadRekapStatusKehadiranSiswa()"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
       </div>
     </div>
-    <div class="table-responsive"><table class="table table-bordered table-sm align-middle text-center mb-0" id="studentAttendanceSummaryTable"><thead><tr id="studentAttendanceSummaryHead"><th class="sqr-total-spacer" colspan="2"></th><th class="sqr-total-cell sqr-missing"><strong id="sqrTotalBelum">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-present"><strong id="sqrTotalHadir">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-late"><strong id="sqrTotalTerlambat">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-leave"><strong id="sqrTotalIzin">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-sick"><strong id="sqrTotalSakit">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-alpha"><strong id="sqrTotalAlpha">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-home"><strong id="sqrTotalPulangTepat">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-early"><strong id="sqrTotalPulangAwal">0 (0,00%)</strong></th></tr><tr><th>NISN</th><th>Nama Siswa</th><th>Belum Absen</th><th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Alpha</th><th>Pulang Tepat Waktu</th><th>Pulang Awal</th></tr></thead><tbody id="studentAttendanceSummaryBody"><tr><td colspan="10" class="text-muted">Pilih tanggal atau tekan Refresh.</td></tr></tbody></table></div>
+    <div class="table-search-toolbar no-print" data-table-search="studentAttendanceSummaryBody"><div class="input-group input-group-sm table-search-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" data-table-search-input="studentAttendanceSummaryBody" placeholder="Cari nama siswa atau NISN..." aria-label="Cari nama siswa atau NISN..."></div><span class="table-search-count small text-muted" data-table-search-count="studentAttendanceSummaryBody"></span></div><div class="table-responsive"><table class="table table-bordered table-sm align-middle text-center mb-0" id="studentAttendanceSummaryTable"><thead><tr id="studentAttendanceSummaryHead"><th class="sqr-total-spacer" colspan="2"></th><th class="sqr-total-cell sqr-missing"><strong id="sqrTotalBelum">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-present"><strong id="sqrTotalHadir">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-late"><strong id="sqrTotalTerlambat">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-leave"><strong id="sqrTotalIzin">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-sick"><strong id="sqrTotalSakit">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-alpha"><strong id="sqrTotalAlpha">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-home"><strong id="sqrTotalPulangTepat">0 (0,00%)</strong></th><th class="sqr-total-cell sqr-early"><strong id="sqrTotalPulangAwal">0 (0,00%)</strong></th></tr><tr><th>NISN</th><th>Nama Siswa</th><th>Belum Absen</th><th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Alpha</th><th>Pulang Tepat Waktu</th><th>Pulang Awal</th></tr></thead><tbody id="studentAttendanceSummaryBody"><tr><td colspan="10" class="text-muted">Pilih tanggal atau tekan Refresh.</td></tr></tbody></table></div>
     <div class="sqr-legend mt-3 attendance-legend-horizontal"><div class="fw-bold mb-2"><i class="bi bi-info-circle-fill me-2"></i>Keterangan Simbol &amp; Status</div><div class="attendance-legend-items"><span><i class="sqr-status-mark is-missing">✓</i>Belum Absen</span><span><i class="sqr-status-mark is-present">✓</i>Hadir</span><span><i class="sqr-status-mark is-late">✓</i>Terlambat</span><span><i class="sqr-status-mark is-leave">✓</i>Izin</span><span><i class="sqr-status-mark is-sick">✓</i>Sakit</span><span><i class="sqr-status-mark is-alpha">✓</i>Alpha</span><span><i class="sqr-status-mark is-home">✓</i>Pulang Tepat Waktu</span><span><i class="sqr-status-mark is-early">✓</i>Pulang Awal</span></div><div class="small text-muted mt-2">Rekap bulanan menampilkan akumulasi status pada hari efektif di bulan yang dipilih. Pulang Awal dihitung untuk siswa yang sudah absen masuk tetapi belum tercatat QR Pulang atau pulang sebelum batas waktu.</div></div>
   </div>
 </div>
@@ -8106,5 +8106,49 @@
   };
 })();
 
+</script>
+
+<style id="siMaduTableSearchStyles">
+.table-search-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;flex-wrap:wrap}.table-search-group{max-width:360px;min-width:220px}.table-search-group .input-group-text{background:#f1f7ff;color:#1764ed;border-color:#d7e4f5}.table-search-group .form-control{border-color:#d7e4f5}.table-search-group .form-control:focus{box-shadow:0 0 0 .15rem rgba(23,100,237,.12)}@media(max-width:575.98px){.table-search-group{max-width:none;width:100%}.table-search-count{width:100%;text-align:right}}
+</style>
+<script id="siMaduTableSearchLogic">
+(function(){
+  'use strict';
+  var ids=['tblAbsensi','tblAbsensiPembiasaan','guruAttendanceSummaryBody','studentAttendanceSummaryBody','tblBendahara','tblMasterGuru','tblMasterSiswa'];
+  function apply(id){
+    var input=document.querySelector('[data-table-search-input="'+id+'"]');
+    var body=document.getElementById(id);
+    var count=document.querySelector('[data-table-search-count="'+id+'"]');
+    if(!input||!body)return;
+    var q=String(input.value||'').trim().toLocaleLowerCase('id');
+    var rows=Array.prototype.slice.call(body.querySelectorAll(':scope > tr'));
+    var visible=0, searchable=0;
+    rows.forEach(function(row){
+      var cells=row.querySelectorAll('td');
+      var isPlaceholder=cells.length===1 && (cells[0].colSpan>1 || /memuat|pilih tanggal|silakan pilih|tidak ditemukan/i.test(cells[0].textContent||''));
+      if(isPlaceholder){row.style.display='';return;}
+      searchable++;
+      var match=!q || String(row.innerText||row.textContent||'').toLocaleLowerCase('id').indexOf(q)!==-1;
+      row.style.display=match?'':'none';
+      if(match)visible++;
+    });
+    if(count)count.textContent=q?(visible+' dari '+searchable+' baris ditampilkan'):(searchable+' baris');
+  }
+  function init(id){
+    var body=document.getElementById(id);
+    var input=document.querySelector('[data-table-search-input="'+id+'"]');
+    if(!body||!input||body.dataset.searchReady==='1')return;
+    body.dataset.searchReady='1';
+    input.addEventListener('input',function(){apply(id);});
+    var observer=new MutationObserver(function(){apply(id);});
+    observer.observe(body,{childList:true,subtree:true,characterData:true});
+    apply(id);
+  }
+  function boot(){ids.forEach(init);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  // Re-init after sections/tabs are rendered or revisited; filtering remains client-side.
+  document.addEventListener('shown.bs.tab',boot);
+  setInterval(boot,1500);
+})();
 </script>
 </body></html>
