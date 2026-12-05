@@ -1,6 +1,6 @@
 /* siMADA PWA service worker. API dan data dinamis tidak pernah disimpan ke cache. */
 'use strict';
-const CACHE_NAME = 'simada-shell-v25-sarpras-chart-reference';
+const CACHE_NAME = 'simada-shell-v26-login-script-fix';
 const APP_SHELL = [
   '/',
   '/index.html',
