@@ -1413,6 +1413,11 @@
 @media(max-width:575.98px){#sec-kesiswaan #kesAdminPanel > .row:first-child > div{flex:0 0 100%;max-width:100%}}
 @media(max-width:767.98px){#kurikulumAttendanceTabs{padding-bottom:5px}#kurikulumAttendanceTabs .nav-link{font-size:.82rem;padding:9px 12px}}
 </style>
+
+<style id="raport-subnav-layout">
+.raport-subnav{align-items:center}.raport-subnav .btn{white-space:nowrap;border-radius:999px;padding:.45rem .85rem}.raport-subnav .btn.active{box-shadow:0 3px 10px rgba(25,135,84,.18)}#sec-raport [data-raport-panel]{width:100%;max-width:100%;margin-left:0;margin-right:0}#sec-raport .card-body{min-width:0}
+@media(max-width:767.98px){.raport-subnav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem!important}.raport-subnav .btn{width:100%;font-size:.78rem;padding:.5rem .35rem;white-space:normal}}
+</style>
 </head>
 
 <style id="simada-sarpras-table-edit-style">
@@ -1920,7 +1925,8 @@
 <li class="nav-item" data-menu="absensiQr"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('absensiQr', event)"><i class="bi bi-qr-code-scan me-2"></i> Absensi QR Siswa</a></li>
 <li class="nav-item" data-menu="absensi"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('absensi', event)"><i class="bi bi-calendar-check me-2"></i> Absensi Pelajaran</a></li>
 <li class="nav-item" data-menu="absensiPembiasaan"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('absensiPembiasaan', event)"><i class="bi bi-moon-stars me-2"></i> Absensi Pembiasaan</a></li>
-<li class="nav-item dropdown masda-admin-nav" id="navAdministrasi"><a class="nav-link d-flex align-items-center" href="javascript:void(0)" data-bs-toggle="collapse" data-bs-target="#administrasiSubmenu" aria-expanded="false"><i class="bi bi-folder2-open me-2"></i> Administrasi <i class="bi bi-chevron-down ms-auto small"></i></a><div class="collapse" id="administrasiSubmenu"><ul class="nav flex-column ms-3 border-start border-light border-opacity-25 ps-2"><li class="nav-item" data-menu="kurikulum"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('kurikulum', event)"><i class="bi bi-journal-check me-2"></i> Kurikulum</a></li><li class="nav-item dropdown" data-menu="raport" id="navRaport"><a class="nav-link d-flex align-items-center" href="javascript:void(0)" data-bs-toggle="collapse" data-bs-target="#raportSubmenu" aria-expanded="false"><i class="bi bi-file-earmark-medical me-2"></i> Raport <i class="bi bi-chevron-down ms-auto small"></i></a><div class="collapse" id="raportSubmenu"><ul class="nav flex-column ms-3 border-start border-light border-opacity-25 ps-2"><li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchRaportPage('cetak',event)"><i class="bi bi-printer me-2"></i> Cetak Raport</a></li><li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchRaportPage('vokasi',event)"><i class="bi bi-tools me-2"></i> Vokasi</a></li><li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchRaportPage('status',event)"><i class="bi bi-clipboard2-check me-2"></i> Status Nilai</a></li><li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchRaportPage('periode',event)"><i class="bi bi-calendar3 me-2"></i> Tahun Ajaran &amp; Semester</a></li><li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchRaportPage('absensi',event)"><i class="bi bi-calendar-check me-2"></i> Absensi Raport</a></li><li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="switchRaportPage('catatan',event)"><i class="bi bi-chat-square-text me-2"></i> Catatan Wali Kelas</a></li></ul></div></li><li class="nav-item" data-menu="bendahara"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('bendahara', event)"><i class="bi bi-cash-coin me-2"></i> Bendahara</a></li><li class="nav-item" data-menu="kesiswaan"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('kesiswaan', event)"><i class="bi bi-people-fill me-2"></i> Kesiswaan</a></li><li class="nav-item" data-menu="bimbinganKonseling"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('bimbinganKonseling', event)"><i class="bi bi-heart-pulse me-2"></i> Bimbingan Konseling (BK)</a></li><li class="nav-item" data-menu="sarpras"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('sarpras', event)"><i class="bi bi-building-gear me-2"></i> SarPras</a></li></ul></div></li>
+<li class="nav-item dropdown masda-admin-nav" id="navAdministrasi"><a class="nav-link d-flex align-items-center" href="javascript:void(0)" data-bs-toggle="collapse" data-bs-target="#administrasiSubmenu" aria-expanded="false"><i class="bi bi-folder2-open me-2"></i> Administrasi <i class="bi bi-chevron-down ms-auto small"></i></a><div class="collapse" id="administrasiSubmenu"><ul class="nav flex-column ms-3 border-start border-light border-opacity-25 ps-2"><li class="nav-item" data-menu="kurikulum"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('kurikulum', event)"><i class="bi bi-journal-check me-2"></i> Kurikulum</a></li><li class="nav-item" data-menu="bendahara"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('bendahara', event)"><i class="bi bi-cash-coin me-2"></i> Bendahara</a></li><li class="nav-item" data-menu="kesiswaan"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('kesiswaan', event)"><i class="bi bi-people-fill me-2"></i> Kesiswaan</a></li><li class="nav-item" data-menu="bimbinganKonseling"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('bimbinganKonseling', event)"><i class="bi bi-heart-pulse me-2"></i> Bimbingan Konseling (BK)</a></li><li class="nav-item" data-menu="sarpras"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('sarpras', event)"><i class="bi bi-building-gear me-2"></i> SarPras</a></li></ul></div></li>
+<li class="nav-item" data-menu="raport"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('raport', event)"><i class="bi bi-file-earmark-medical me-2"></i> Raport</a></li>
 <li class="nav-item" data-menu="ppdb"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('ppdb', event)"><i class="bi bi-mortarboard me-2"></i> PPDB</a></li>
 <li class="nav-item" data-menu="pengumuman"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('pengumuman', event)"><i class="bi bi-megaphone me-2"></i> Pengumuman</a></li>
 <li class="nav-item" data-menu="pengaturan"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('pengaturan', event)"><i class="bi bi-gear me-2"></i> Pengaturan User</a></li>
@@ -2884,38 +2890,43 @@
   <div class="card border-0 shadow-sm rounded-4 mb-3" style="border-top:4px solid #198754!important">
     <div class="card-body p-3 p-md-4"><div class="d-flex align-items-center gap-3"><div class="rounded-3 p-3 bg-success-subtle text-success"><i class="bi bi-file-earmark-medical fs-2"></i></div><div><h4 class="fw-bold mb-1">Modul Raport</h4><div class="small text-muted">Pengelolaan nilai, kelengkapan raport, dan pencetakan raport siswa.</div></div></div></div>
   </div>
-
-
-  <div class="raport-page d-none" id="raportPageStatus"><div class="card border-0 shadow-sm rounded-4 mb-3" id="raportInputCard"><div class="card-body p-3 p-md-4">
+  <div class="card border-0 shadow-sm rounded-4 mb-3"><div class="card-body p-2"><div class="d-flex flex-wrap gap-2 raport-subnav" role="tablist" aria-label="Navigasi Modul Raport">
+    <button type="button" class="btn btn-sm btn-primary active" data-raport-tab="cetak" onclick="showRaportPanel('cetak',this)"><i class="bi bi-printer me-1"></i>Cetak Raport</button>
+    <button type="button" class="btn btn-sm btn-outline-success" data-raport-tab="vokasi" onclick="showRaportPanel('vokasi',this)"><i class="bi bi-tools me-1"></i>Vokasi</button>
+    <button type="button" class="btn btn-sm btn-outline-primary" data-raport-tab="status" onclick="showRaportPanel('status',this)"><i class="bi bi-clipboard-check me-1"></i>Status Nilai</button>
+    <button type="button" class="btn btn-sm btn-outline-info" data-raport-tab="periode" onclick="showRaportPanel('periode',this)"><i class="bi bi-calendar3 me-1"></i>Tahun Ajaran & Semester</button>
+    <button type="button" class="btn btn-sm btn-outline-danger" data-raport-tab="absensi" onclick="showRaportPanel('absensi',this)"><i class="bi bi-calendar-check me-1"></i>Absensi Raport</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-raport-tab="catatan" onclick="showRaportPanel('catatan',this)"><i class="bi bi-chat-square-text me-1"></i>Catatan Wali Kelas</button>
+  </div></div></div>
+  <div id="raportInputCard" data-raport-panel="status" class="card border-0 shadow-sm rounded-4 mb-3 d-none"><div class="card-body p-3 p-md-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h5 class="fw-bold mb-1">Input Nilai Guru</h5><small class="text-muted">Pilih penugasan sesuai mata pelajaran dan kelas. Data siswa diambil dari Master Siswa.</small></div><span class="badge text-bg-primary" id="raportInputGuruLabel">Guru Pengampu</span></div>
     <div class="row g-2 align-items-end mb-3"><div class="col-12 col-md-4"><label class="form-label small">Penugasan / Periode - Mapel - Kelas</label><select class="form-select form-select-sm" id="raportInputAssignment" onchange="raportLoadStudents()"><option value="">Memuat penugasan...</option></select></div><div class="col-12 col-md-8"><div class="alert alert-light border py-2 mb-0 small" id="raportInputInfo">Pilih penugasan untuk menampilkan daftar siswa.</div></div></div>
     <div class="table-responsive"><table class="table table-bordered table-hover align-middle"><thead class="table-light"><tr><th style="width:55px">No</th><th>Nama Siswa</th><th style="width:150px">Nilai</th><th style="width:90px">Aksi</th></tr></thead><tbody id="raportInputStudentBody"><tr><td colspan="4" class="text-center text-muted py-4">Pilih penugasan terlebih dahulu.</td></tr></tbody></table></div>
     <div class="d-flex justify-content-end mt-3"><button class="btn btn-success" id="raportSubmitGrades" onclick="raportSubmitGrades()" disabled><i class="bi bi-send-check me-1"></i>Simpan &amp; Kirim</button></div>
   </div></div>
-  <div class="card border-0 shadow-sm rounded-4 mb-3" id="raportStatusCard"><div class="card-body p-3 p-md-4">
+  <div id="raportStatusCard" data-raport-panel="status" class="card border-0 shadow-sm rounded-4 mb-3 d-none"><div class="card-body p-3 p-md-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h5 class="fw-bold mb-1">Status Nilai &amp; Penguncian</h5><small class="text-muted">Pantau kelengkapan nilai per mapel dan kelas. Nilai otomatis terkunci setelah dikirim.</small></div><button class="btn btn-outline-success btn-sm" type="button" onclick="loadRaportStatus()"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button></div>
     <div class="table-responsive"><table class="table table-bordered table-hover table-sm align-middle"><thead class="table-light"><tr><th>Periode</th><th>Kelas</th><th>Mata Pelajaran</th><th>Guru</th><th>Kelengkapan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="raportStatusBody"><tr><td colspan="7" class="text-center text-muted">Tekan Perbarui untuk memuat status nilai.</td></tr></tbody></table></div>
     <div class="mt-3"><h6 class="fw-bold">Permintaan Buka Kunci</h6><div class="table-responsive"><table class="table table-bordered table-sm align-middle"><thead class="table-light"><tr><th>Guru</th><th>Periode</th><th>Kelas</th><th>Mapel</th><th>Alasan</th><th>Status</th><th>Aksi Admin</th></tr></thead><tbody id="raportRequestBody"><tr><td colspan="7" class="text-center text-muted">Belum ada permintaan.</td></tr></tbody></table></div></div>
-  </div></div></div>
-  <div class="raport-page d-none" id="raportPagePeriode"><div class="card border-0 shadow-sm rounded-4 mb-3"><div class="card-body"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><div><h6 class="fw-bold mb-1">Pengaturan Tahun Ajaran &amp; Semester</h6><small class="text-muted">Periode lama tetap tersimpan dan tidak ditimpa.</small></div><span class="badge text-bg-success">Pengaturan Administrator</span></div><div class="row g-2 align-items-end"><div class="col-md-3"><label class="form-label small">Tahun Ajaran</label><input class="form-control form-control-sm" id="raportPeriodeTahun" placeholder="2026/2027"></div><div class="col-md-2"><label class="form-label small">Semester</label><select class="form-select form-select-sm" id="raportPeriodeSemester"><option>Ganjil</option><option>Genap</option></select></div><div class="col-md-2"><label class="form-label small">Tanggal Mulai</label><input type="date" class="form-control form-control-sm" id="raportPeriodeMulai"></div><div class="col-md-2"><label class="form-label small">Tanggal Selesai</label><input type="date" class="form-control form-control-sm" id="raportPeriodeSelesai"></div><div class="col-md-2"><label class="form-label small">Status</label><select class="form-select form-select-sm" id="raportPeriodeStatus"><option>Aktif</option><option>Arsip</option></select></div><div class="col-md-1"><button class="btn btn-success btn-sm w-100" onclick="raportSavePeriode()"><i class="bi bi-save"></i></button></div></div><div class="table-responsive mt-3"><table class="table table-sm table-bordered align-middle mb-0"><thead class="table-light"><tr><th>Tahun Ajaran</th><th>Semester</th><th>Rentang</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="raportPeriodeBody"><tr><td colspan="5" class="text-center text-muted">Memuat data...</td></tr></tbody></table></div></div></div></div>
-
-  <div class="raport-page" id="raportPageCetak"><div class="card border-0 shadow-sm rounded-4 mt-3" id="raportCetakPanel"><div class="card-body p-3 p-md-4"><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h5 class="fw-bold mb-1"><i class="bi bi-printer text-primary me-2"></i>Cetak Raport Siswa</h5><small class="text-muted">Gabungan nilai mapel, vokasi, absensi, dan catatan wali kelas.</small></div><button class="btn btn-outline-primary btn-sm" onclick="loadRaportCetak()"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button><div class="d-flex flex-wrap gap-1 mt-2 mt-md-0"><button class="btn btn-outline-secondary btn-sm" onclick="printRaportCover()">Cover</button><button class="btn btn-outline-secondary btn-sm" onclick="printRaportIdentitas()">Identitas</button><button class="btn btn-outline-primary btn-sm" onclick="printRaportMassal()">Cetak Semua Raport</button><button class="btn btn-outline-danger btn-sm" onclick="printRaportLegger()">Legger PDF</button><button class="btn btn-outline-success btn-sm" onclick="exportRaportLeggerExcel()">Legger Excel</button></div></div><div class="row g-2 align-items-end mb-3"><div class="col-md-4"><label class="form-label small">Tahun Ajaran & Semester</label><select class="form-select form-select-sm" id="raportPrintPeriod"></select></div><div class="col-md-4"><label class="form-label small">Kelas</label><select class="form-select form-select-sm" id="raportPrintClass"></select></div><div class="col-md-4"><button class="btn btn-primary btn-sm w-100" onclick="loadRaportCetakData()"><i class="bi bi-search me-1"></i>Tampilkan Siswa</button></div></div><div class="table-responsive"><table class="table table-bordered table-hover table-sm align-middle"><thead class="table-light"><tr><th>No</th><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th style="width:130px">Aksi</th></tr></thead><tbody id="raportPrintBody"><tr><td colspan="5" class="text-center text-muted">Pilih periode dan kelas.</td></tr></tbody></table></div></div></div></div>
-  <div class="raport-page d-none" id="raportPageCatatan"><div class="card border-0 shadow-sm rounded-4 mt-3" id="raportCatatanWaliPanel"><div class="card-body p-3 p-md-4"><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h5 class="fw-bold mb-1">Catatan Wali Kelas</h5><small class="text-muted">Wali kelas mengikuti penugasan pada Data Master &gt; Master Kelas.</small></div><button class="btn btn-outline-success btn-sm" onclick="loadRaportCatatanWali()"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button></div><div class="row g-2 align-items-end mb-3"><div class="col-md-4"><label class="form-label small">Tahun Ajaran &amp; Semester</label><select class="form-select form-select-sm" id="raportNotePeriod"></select></div><div class="col-md-4"><label class="form-label small">Kelas</label><select class="form-select form-select-sm" id="raportNoteClass"></select></div><div class="col-md-4"><label class="form-label small">Siswa</label><select class="form-select form-select-sm" id="raportNoteStudent"></select></div></div><label class="form-label small">Catatan Perkembangan Siswa</label><textarea class="form-control" rows="4" maxlength="2000" id="raportNoteText" placeholder="Tuliskan perkembangan, sikap, dan saran untuk siswa..."></textarea><div class="d-flex justify-content-end mt-3"><button class="btn btn-success" onclick="saveRaportCatatanWali()"><i class="bi bi-save me-1"></i>Simpan Catatan</button></div><div class="table-responsive mt-4"><table class="table table-sm table-bordered align-middle"><thead class="table-light"><tr><th>No</th><th>Nama Siswa</th><th>Catatan</th><th>Diubah Pada</th><th>Aksi</th></tr></thead><tbody id="raportNoteBody"><tr><td colspan="5" class="text-center text-muted">Pilih periode dan kelas.</td></tr></tbody></table></div></div></div></div>
-  <div class="raport-page d-none" id="raportPageVokasi"><div class="card border-0 shadow-sm rounded-4 mt-3" id="raportVokasiPanel"><div class="card-body p-3 p-md-4">
+  </div></div>
+  <div class="card border-0 shadow-sm rounded-4 mb-3 d-none" id="raportPeriodePanel" data-raport-panel="periode"><div class="card-body"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><div><h6 class="fw-bold mb-1">Pengaturan Tahun Ajaran &amp; Semester</h6><small class="text-muted">Periode lama tetap tersimpan dan tidak ditimpa.</small></div><span class="badge text-bg-success">Pengaturan Administrator</span></div><div class="row g-2 align-items-end"><div class="col-md-3"><label class="form-label small">Tahun Ajaran</label><input class="form-control form-control-sm" id="raportPeriodeTahun" placeholder="2026/2027"></div><div class="col-md-2"><label class="form-label small">Semester</label><select class="form-select form-select-sm" id="raportPeriodeSemester"><option>Ganjil</option><option>Genap</option></select></div><div class="col-md-2"><label class="form-label small">Tanggal Mulai</label><input type="date" class="form-control form-control-sm" id="raportPeriodeMulai"></div><div class="col-md-2"><label class="form-label small">Tanggal Selesai</label><input type="date" class="form-control form-control-sm" id="raportPeriodeSelesai"></div><div class="col-md-2"><label class="form-label small">Status</label><select class="form-select form-select-sm" id="raportPeriodeStatus"><option>Aktif</option><option>Arsip</option></select></div><div class="col-md-1"><button class="btn btn-success btn-sm w-100" onclick="raportSavePeriode()"><i class="bi bi-save"></i></button></div></div><div class="table-responsive mt-3"><table class="table table-sm table-bordered align-middle mb-0"><thead class="table-light"><tr><th>Tahun Ajaran</th><th>Semester</th><th>Rentang</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="raportPeriodeBody"><tr><td colspan="5" class="text-center text-muted">Memuat data...</td></tr></tbody></table></div></div></div>
+  <div class="card border-0 shadow-sm rounded-4 mt-3" id="raportCetakPanel" data-raport-panel="cetak"><div class="card-body p-3 p-md-4"><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h5 class="fw-bold mb-1"><i class="bi bi-printer text-primary me-2"></i>Cetak Raport Siswa</h5><small class="text-muted">Gabungan nilai mapel, vokasi, absensi, dan catatan wali kelas.</small></div><button class="btn btn-outline-primary btn-sm" onclick="loadRaportCetak()"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button><div class="d-flex flex-wrap gap-1 mt-2 mt-md-0"><button class="btn btn-outline-secondary btn-sm" onclick="printRaportCover()">Cover</button><button class="btn btn-outline-secondary btn-sm" onclick="printRaportIdentitas()">Identitas</button><button class="btn btn-outline-primary btn-sm" onclick="printRaportMassal()">Cetak Semua Raport</button><button class="btn btn-outline-danger btn-sm" onclick="printRaportLegger()">Legger PDF</button><button class="btn btn-outline-success btn-sm" onclick="exportRaportLeggerExcel()">Legger Excel</button></div></div><div class="row g-2 align-items-end mb-3"><div class="col-md-4"><label class="form-label small">Tahun Ajaran & Semester</label><select class="form-select form-select-sm" id="raportPrintPeriod"></select></div><div class="col-md-4"><label class="form-label small">Kelas</label><select class="form-select form-select-sm" id="raportPrintClass"></select></div><div class="col-md-4"><button class="btn btn-primary btn-sm w-100" onclick="loadRaportCetakData()"><i class="bi bi-search me-1"></i>Tampilkan Siswa</button></div></div><div class="table-responsive"><table class="table table-bordered table-hover table-sm align-middle"><thead class="table-light"><tr><th>No</th><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th style="width:130px">Aksi</th></tr></thead><tbody id="raportPrintBody"><tr><td colspan="5" class="text-center text-muted">Pilih periode dan kelas.</td></tr></tbody></table></div></div></div>
+  <div id="raportCatatanWaliPanel" data-raport-panel="catatan" class="card border-0 shadow-sm rounded-4 mt-3 d-none"><div class="card-body p-3 p-md-4"><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h5 class="fw-bold mb-1">Catatan Wali Kelas</h5><small class="text-muted">Wali kelas mengikuti penugasan pada Data Master &gt; Master Kelas.</small></div><button class="btn btn-outline-success btn-sm" onclick="loadRaportCatatanWali()"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button></div><div class="row g-2 align-items-end mb-3"><div class="col-md-4"><label class="form-label small">Tahun Ajaran &amp; Semester</label><select class="form-select form-select-sm" id="raportNotePeriod"></select></div><div class="col-md-4"><label class="form-label small">Kelas</label><select class="form-select form-select-sm" id="raportNoteClass"></select></div><div class="col-md-4"><label class="form-label small">Siswa</label><select class="form-select form-select-sm" id="raportNoteStudent"></select></div></div><label class="form-label small">Catatan Perkembangan Siswa</label><textarea class="form-control" rows="4" maxlength="2000" id="raportNoteText" placeholder="Tuliskan perkembangan, sikap, dan saran untuk siswa..."></textarea><div class="d-flex justify-content-end mt-3"><button class="btn btn-success" onclick="saveRaportCatatanWali()"><i class="bi bi-save me-1"></i>Simpan Catatan</button></div><div class="table-responsive mt-4"><table class="table table-sm table-bordered align-middle"><thead class="table-light"><tr><th>No</th><th>Nama Siswa</th><th>Catatan</th><th>Diubah Pada</th><th>Aksi</th></tr></thead><tbody id="raportNoteBody"><tr><td colspan="5" class="text-center text-muted">Pilih periode dan kelas.</td></tr></tbody></table></div></div></div>
+  <div id="raportVokasiPanel" data-raport-panel="vokasi" class="card border-0 shadow-sm rounded-4 mt-3 d-none"><div class="card-body p-3 p-md-4">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h5 class="fw-bold mb-1">Master Vokasi</h5><small class="text-muted">Kelola jenis vokasi dan guru pembimbing dari Master Guru. Pengisian nilai tersedia melalui layanan Raport V7.</small></div><button class="btn btn-outline-secondary btn-sm" onclick="loadRaportVokasi()"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button></div>
     <input type="hidden" id="raportVokasiId"><div class="row g-2 align-items-end mb-3"><div class="col-12 col-md-5"><label class="form-label small">Nama Vokasi</label><input class="form-control form-control-sm" id="raportVokasiNama" placeholder="Contoh: Tata Boga"></div><div class="col-12 col-md-5"><label class="form-label small">Guru Pembimbing</label><select class="form-select form-select-sm" id="raportVokasiPembimbing"><option value="">Pilih guru pembimbing</option></select></div><div class="col-12 col-md-2 d-flex gap-2"><button class="btn btn-success btn-sm flex-grow-1" onclick="saveRaportVokasi()">Simpan</button><button class="btn btn-light btn-sm" onclick="resetRaportVokasi()" title="Kosongkan"><i class="bi bi-x-lg"></i></button></div></div>
     <div class="table-responsive"><table class="table table-bordered table-hover table-sm align-middle"><thead class="table-light"><tr><th style="width:55px">No</th><th>Nama Vokasi</th><th>Pembimbing</th><th>Status</th><th style="width:110px">Aksi</th></tr></thead><tbody id="raportVokasiBody"><tr><td colspan="5" class="text-center text-muted">Memuat data vokasi...</td></tr></tbody></table></div>
   </div></div>
-  <div class="card border-0 shadow-sm rounded-4 mt-3" id="raportVokasiInputPanel"><div class="card-body p-3 p-md-4">
+  <div id="raportVokasiInputPanel" data-raport-panel="vokasi" class="card border-0 shadow-sm rounded-4 mt-3 d-none"><div class="card-body p-3 p-md-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h5 class="fw-bold mb-1"><i class="bi bi-pencil-square text-success me-2"></i>Input Nilai Vokasi</h5><small class="text-muted">Guru pembimbing mengisi nilai untuk siswa pada kelas dan periode yang dipilih.</small></div><button class="btn btn-outline-success btn-sm" type="button" onclick="loadRaportVokasiInput()"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button></div>
     <div class="row g-2 mb-3"><div class="col-12 col-md-3"><label class="form-label small">Tahun Ajaran &amp; Semester</label><select class="form-select form-select-sm" id="raportVocPeriod" onchange="raportVocRenderStudents()"><option value="">Memuat...</option></select></div><div class="col-12 col-md-3"><label class="form-label small">Jenis Vokasi</label><select class="form-select form-select-sm" id="raportVocType" onchange="raportVocRenderStudents()"><option value="">Pilih vokasi</option></select></div><div class="col-12 col-md-3"><label class="form-label small">Kelas</label><select class="form-select form-select-sm" id="raportVocClass" onchange="raportVocRenderStudents()"><option value="">Pilih kelas</option></select></div><div class="col-12 col-md-3"><div class="alert alert-light border small py-2 mb-0" id="raportVocInfo">Pilih periode, vokasi, dan kelas.</div></div></div>
     <div class="table-responsive"><table class="table table-bordered table-sm align-middle"><thead class="table-light"><tr><th style="width:55px">No</th><th>Nama Siswa</th><th style="width:145px">Nilai</th><th>Deskripsi</th></tr></thead><tbody id="raportVocStudentBody"><tr><td colspan="4" class="text-center text-muted">Pilih data terlebih dahulu.</td></tr></tbody></table></div><div class="d-flex justify-content-end mt-3"><button class="btn btn-success" id="raportVocSaveBtn" type="button" onclick="raportVocSave()" disabled><i class="bi bi-send-check me-1"></i>Simpan Nilai Vokasi</button></div>
-  </div></div></div>
-  <div class="raport-page d-none" id="raportPageAbsensi"><div class="card border-0 shadow-sm rounded-4 mt-3" id="raportAbsensiPanel"><div class="card-body p-3 p-md-4">
+  </div></div>
+  <div id="raportAbsensiPanel" data-raport-panel="absensi" class="card border-0 shadow-sm rounded-4 mt-3 d-none"><div class="card-body p-3 p-md-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h5 class="fw-bold mb-1"><i class="bi bi-calendar-check text-danger me-2"></i>Rekap Absensi Raport</h5><small class="text-muted">Data dibaca dari absensi yang sudah berjalan dan kalender Hari Efektif.</small></div></div>
     <div class="row g-2 align-items-end mb-3"><div class="col-12 col-md-4"><label class="form-label small">Tahun Ajaran &amp; Semester</label><select class="form-select form-select-sm" id="raportAbsPeriod"><option value="">Memuat...</option></select></div><div class="col-12 col-md-4"><label class="form-label small">Kelas</label><select class="form-select form-select-sm" id="raportAbsClass"><option value="">Pilih kelas</option></select></div><div class="col-12 col-md-4"><button class="btn btn-outline-danger btn-sm w-100" type="button" onclick="loadRaportAbsensi()"><i class="bi bi-search me-1"></i>Tampilkan Rekap</button></div></div>
     <div id="raportAbsTotals" class="row g-2 mb-3"></div><div class="table-responsive"><table class="table table-bordered table-hover table-sm align-middle"><thead class="table-light"><tr><th>No</th><th>NISN</th><th>Nama Siswa</th><th class="text-center">Sakit</th><th class="text-center">Izin</th><th class="text-center">Alpha</th></tr></thead><tbody id="raportAbsBody"><tr><td colspan="6" class="text-center text-muted">Pilih periode dan kelas, lalu tampilkan rekap.</td></tr></tbody></table></div><div class="small text-muted mt-2">Alpha dihitung dari hari efektif tanpa catatan kehadiran. Hari libur/tidak efektif tidak dihitung.</div>
-  </div></div></div>
+  </div></div>
 </div>
 <div class="content-section d-none" id="sec-ppdb">
 <div class="gateway-hero mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h3 class="fw-bold mb-1"><i class="bi bi-mortarboard me-2"></i>Penerimaan Peserta Didik Baru (PPDB)</h3><p class="mb-0 opacity-75">Kelola pendaftaran calon peserta didik baru madrasah.</p></div><div class="d-flex flex-wrap gap-2 no-print"><button class="btn btn-light" onclick="exportPPDBExcel()"><i class="bi bi-file-earmark-excel text-success me-1"></i>Export Excel</button><button class="btn btn-outline-light" onclick="exportPPDBPDF()"><i class="bi bi-file-earmark-pdf me-1"></i>Export PDF</button><button class="btn btn-warning fw-bold" onclick="openPPDBForm()"><i class="bi bi-plus-lg me-1"></i>Tambah PPDB</button></div></div>
@@ -4011,7 +4022,7 @@
       if (hasAccess(menuKey)) item.classList.remove('d-none');
       else item.classList.add('d-none');
     });
-    var adminNav=document.getElementById('navAdministrasi'); if(adminNav){var anyAdmin=['kurikulum','raport','bendahara','kesiswaan','bimbinganKonseling','sarpras'].some(function(k){return hasAccess(k);});adminNav.classList.toggle('d-none',!anyAdmin);}
+    var adminNav=document.getElementById('navAdministrasi'); if(adminNav){var anyAdmin=['kurikulum','bendahara','kesiswaan','bimbinganKonseling','sarpras'].some(function(k){return hasAccess(k);});adminNav.classList.toggle('d-none',!anyAdmin);}
     syncMobileBottomNav();
   }
 
@@ -4079,31 +4090,18 @@
   function raportDeleteMapel(id){if(!confirm('Hapus mata pelajaran ini?'))return;google.script.run.withSuccessHandler(function(r){appNotify(r.message||'Terhapus.');loadRaportSetup();}).withFailureHandler(function(e){appNotify(e.message||e,'error');}).hapusRaportMapel(id);}
   function raportSavePengampu(){var d={idPeriode:document.getElementById('raportTugasPeriode').value,idMapel:document.getElementById('raportTugasMapel').value,idKelas:document.getElementById('raportTugasKelas').value,nipGuru:document.getElementById('raportTugasGuru').value};google.script.run.withSuccessHandler(function(r){appNotify(r.message||'Penugasan disimpan.');loadRaportSetup();}).withFailureHandler(function(e){appNotify(e.message||e,'error');}).simpanRaportPengampu(d);}
   function raportDeletePengampu(id){if(!confirm('Hapus penugasan ini?'))return;google.script.run.withSuccessHandler(function(r){appNotify(r.message||'Terhapus.');loadRaportSetup();}).withFailureHandler(function(e){appNotify(e.message||e,'error');}).hapusRaportPengampu(id);}
-
-  function switchRaportPage(page,e){
-    if(e)e.preventDefault();
-    var section=document.getElementById('sec-raport');
-    if(!section||section.classList.contains('d-none'))switchNav('raport',e);
-    var sub=document.getElementById('administrasiSubmenu');if(sub&&!sub.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(sub,{toggle:false}).show();
-    var rapSub=document.getElementById('raportSubmenu');if(rapSub&&!rapSub.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(rapSub,{toggle:false}).show();
-    raportShowPage(page);
-    document.querySelectorAll('#raportSubmenu .nav-link').forEach(function(a){a.classList.remove('active');});
-    if(e&&e.currentTarget)e.currentTarget.classList.add('active');
+  function showRaportPanel(key, button){
+    var section=document.getElementById('sec-raport'); if(!section)return;
+    section.querySelectorAll('[data-raport-panel]').forEach(function(el){el.classList.toggle('d-none',el.getAttribute('data-raport-panel')!==key);});
+    section.querySelectorAll('[data-raport-tab]').forEach(function(btn){var active=btn.getAttribute('data-raport-tab')===key;btn.classList.toggle('active',active);var base=btn.getAttribute('data-raport-tab');btn.classList.toggle('btn-primary',active);btn.classList.toggle('btn-outline-primary',!active&&base==='status');btn.classList.toggle('btn-outline-success',!active&&base==='vokasi');btn.classList.toggle('btn-outline-info',!active&&base==='periode');btn.classList.toggle('btn-outline-danger',!active&&base==='absensi');btn.classList.toggle('btn-outline-secondary',!active&&base==='catatan');btn.classList.toggle('btn-outline-primary',!active&&base==='cetak');});
+    if(key==='cetak')loadRaportCetak();
+    if(key==='vokasi'){loadRaportVokasi();loadRaportVokasiInput();}
+    if(key==='status'){loadRaportInput();loadRaportStatus();}
+    if(key==='periode')loadRaportSetup();
+    if(key==='absensi')loadRaportVokasiInput();
+    if(key==='catatan')loadRaportCatatanWali();
   }
-  function raportShowPage(page){
-    var ids={cetak:'raportPageCetak',vokasi:'raportPageVokasi',status:'raportPageStatus',periode:'raportPagePeriode',absensi:'raportPageAbsensi',catatan:'raportPageCatatan'};
-    Object.keys(ids).forEach(function(k){var el=document.getElementById(ids[k]);if(el)el.classList.toggle('d-none',k!==page);});
-    document.querySelectorAll('[data-raport-page]').forEach(function(btn){var active=btn.getAttribute('data-raport-page')===page;btn.classList.toggle('active',active);var color=({cetak:'primary',vokasi:'success',status:'primary',periode:'info',absensi:'danger',catatan:'secondary'})[btn.getAttribute('data-raport-page')]||'primary';btn.classList.toggle('btn-'+color,active);btn.classList.toggle('btn-outline-'+color,!active);});
-    if(page==='cetak')loadRaportCetak();
-    if(page==='vokasi'){loadRaportVokasi();loadRaportVokasiInput();}
-    if(page==='status'){loadRaportInput();loadRaportStatus();}
-    if(page==='periode')loadRaportSetup();
-    if(page==='absensi')loadRaportVokasiInput();
-    if(page==='catatan')loadRaportCatatanWali();
-    var section=document.getElementById('sec-raport');if(section)window.scrollTo({top:0,behavior:'smooth'});
-  }
-  function openRaportVokasi(){raportShowPage('vokasi');}
-  function openRaportInfo(nama){raportShowPage('periode');setTimeout(function(){var e=document.getElementById('raportPeriodeTahun');if(e)e.focus();},100);}
+  function openRaportInfo(nama){if(nama==='Tahun Ajaran & Semester'){document.getElementById('raportPeriodeTahun').focus();return;}appNotify(nama+' akan diaktifkan pada tahap berikutnya. Pengaturan periode, mata pelajaran, dan guru pengampu sudah mulai difungsikan.','info');}
 
   function switchNav(targetKey, e) {
     if (e) e.preventDefault();
@@ -4114,8 +4112,8 @@
     }
 
     if (currentUser) showMasdaLoader(targetKey);
-    if(targetKey==='raport') { raportShowPage('cetak'); }
-    if(['kurikulum','raport','bendahara','kesiswaan','bimbinganKonseling','sarpras'].indexOf(targetKey)>-1){var sub=document.getElementById('administrasiSubmenu');if(sub&&!sub.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(sub,{toggle:false}).show();}
+    if(targetKey==='raport') { showRaportPanel('cetak'); }
+    if(['kurikulum','bendahara','kesiswaan','bimbinganKonseling','sarpras'].indexOf(targetKey)>-1){var sub=document.getElementById('administrasiSubmenu');if(sub&&!sub.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(sub,{toggle:false}).show();}
     document.querySelectorAll('.content-section').forEach(function(sec) { sec.classList.add('d-none'); });
     document.querySelectorAll('#sidebarNavList .nav-link').forEach(function(lnk) { lnk.classList.remove('active'); });
 
@@ -6161,7 +6159,15 @@
       }
       var printCss = '<style>@page{size:A4 portrait;margin:7mm}*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Arial,sans-serif;color:#111}.slip-page{width:100%;height:283mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:4mm;page-break-after:always;break-after:page;overflow:hidden}.slip-page:last-child{page-break-after:auto;break-after:auto}.slip-card{min-width:0;min-height:0;border:1px solid #64748b;border-radius:2mm;padding:3mm;overflow:hidden;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}.slip-head{display:flex;align-items:center;gap:2.5mm;border-bottom:1px solid #334155;padding-bottom:2mm;margin-bottom:2mm}.slip-logo{width:13mm;height:13mm;object-fit:contain;flex:0 0 13mm}.slip-school{text-align:center;flex:1;min-width:0}.slip-school h2{font-size:9pt;line-height:1.1;margin:0 0 1mm;font-weight:800}.slip-school p{margin:0;font-size:5.5pt;line-height:1.2}.slip-title{text-align:center;font-size:7.5pt;line-height:1.1;font-weight:800;letter-spacing:.03em;margin:1mm 0}.slip-period{text-align:center;margin-bottom:1.5mm;font-size:6.5pt}.slip-ident{width:100%;border-collapse:collapse;margin-bottom:1mm}.slip-ident td{padding:.7mm 1mm;font-size:6.2pt;line-height:1.15}.slip-lines{width:100%;border-collapse:collapse;margin:1mm 0}.slip-lines th,.slip-lines td{border:1px solid #64748b;padding:1mm;font-size:5.8pt;line-height:1.15}.slip-lines th{background:#eaf3ef;text-align:left}.slip-total{font-weight:800;font-size:6.4pt;background:#e8f5ee}.slip-card>p{font-size:5.7pt!important;line-height:1.15;margin:1mm 0!important}.slip-sign{display:flex;justify-content:space-between;gap:4mm;margin-top:auto;padding-top:2mm;text-align:center;font-size:5.7pt;line-height:1.15}.slip-sign>div{width:48%}.slip-sign .space{height:9mm}.slip-sign strong{text-decoration:underline}@media screen{body{background:#eef2f7;padding:12px}.slip-page{background:#fff;max-width:196mm;height:283mm;margin:0 auto 14px;padding:0;box-shadow:0 4px 18px #0002}.slip-card{background:#fff}}</style>';
       printWindow.document.open();
-      printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Slip Honor - '+honorSlipEscape_(month)+'</title>'+printCss+'</head><body>'+sheets+'</body></html>');
+      printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Slip Honor - '+honorSlipEscape_(month)+'</title>'+printCss+'</head><body>'+sheets+'<script>
+function openRaportVokasi(){showRaportPanel('vokasi');}
+function resetRaportVokasi(){document.getElementById('raportVokasiId').value='';document.getElementById('raportVokasiNama').value='';document.getElementById('raportVokasiPembimbing').value='';}
+function loadRaportVokasi(){var b=document.getElementById('raportVokasiBody');if(b)b.innerHTML='<tr><td colspan="5" class="text-center text-muted">Memuat data...</td></tr>';google.script.run.withSuccessHandler(function(r){if(!r||!r.success){appNotify('Gagal memuat master vokasi.','error');return;}var sel=document.getElementById('raportVokasiPembimbing');sel.innerHTML='<option value="">Pilih guru pembimbing</option>'+(r.guru||[]).map(function(g){return '<option value="'+escapeHtml(g.nip)+'">'+escapeHtml(g.nama)+'</option>';}).join('');var rows=(r.vokasi||[]).filter(function(x){return x.Status!=='Nonaktif';});b.innerHTML=rows.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x['Nama Vokasi'])+'</td><td>'+escapeHtml(x['Nama Pembimbing'])+'</td><td><span class="badge text-bg-success">Aktif</span></td><td><button class="btn btn-outline-primary btn-sm me-1" onclick="editRaportVokasi(''+escapeHtml(x['ID Vokasi'])+'')"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-danger btn-sm" onclick="deleteRaportVokasi(''+escapeHtml(x['ID Vokasi'])+'')"><i class="bi bi-trash"></i></button></td></tr>';}).join('')||'<tr><td colspan="5" class="text-center text-muted">Belum ada jenis vokasi.</td></tr>';window.raportVokasiRows=r.vokasi||[];}).withFailureHandler(function(e){appNotify('Gagal memuat vokasi: '+(e.message||e),'error');}).getRaportVokasiData();}
+function editRaportVokasi(id){var x=(window.raportVokasiRows||[]).find(function(a){return a['ID Vokasi']===id;});if(!x)return;document.getElementById('raportVokasiId').value=id;document.getElementById('raportVokasiNama').value=x['Nama Vokasi'];document.getElementById('raportVokasiPembimbing').value=x['NIP Pembimbing'];document.getElementById('raportVokasiNama').focus();}
+function saveRaportVokasi(){var data={id:document.getElementById('raportVokasiId').value,nama:document.getElementById('raportVokasiNama').value,nipPembimbing:document.getElementById('raportVokasiPembimbing').value};google.script.run.withSuccessHandler(function(r){appNotify(r.message||'Vokasi tersimpan.','success');resetRaportVokasi();loadRaportVokasi();}).withFailureHandler(function(e){appNotify(e.message||e,'error');}).simpanRaportVokasi(data);}
+function deleteRaportVokasi(id){if(!confirm('Nonaktifkan jenis vokasi ini? Data tidak dihapus permanen.'))return;google.script.run.withSuccessHandler(function(r){appNotify(r.message||'Vokasi dinonaktifkan.','success');loadRaportVokasi();}).withFailureHandler(function(e){appNotify(e.message||e,'error');}).hapusRaportVokasi(id);}
+</script>
+</body></html>');
       printWindow.document.close();
       var doPrint = function(){ setTimeout(function(){ try { printWindow.focus(); printWindow.print(); } catch(e) { appNotify('Jendela cetak terbuka, tetapi dialog cetak gagal dijalankan: '+(e.message||e), 'error'); } }, 450); };
       if (printWindow.document.readyState === 'complete') doPrint();
@@ -6170,6 +6176,442 @@
       appNotify('Gagal menyiapkan slip honor: ' + (err && err.message ? err.message : err), 'error');
       console.error('[siMADA] Cetak slip honor gagal:', err);
     }
+  }
+  function konfirmasiBayarHonorGuru(encodedNip) {
+    var nip=decodeURIComponent(String(encodedNip||'')),bulan=document.getElementById('honorBulan').value;
+    var item=(currentHonorData||[]).find(function(x){return String(x.nip||'')===nip;});
+    if(!item||!bulan)return;
+    var tanggal=(document.getElementById('honorTanggalBayar')||{}).value||getLocalTodayStr();
+    if(!window.confirm('Konfirmasi pembayaran honor '+item.nama+' sebesar '+formatRupiah(item.totalHonor)+' untuk periode '+bulan+'?'))return;
+    var keterangan=window.prompt('Keterangan pembayaran (opsional):','')||'';
+    google.script.run.withFailureHandler(function(err){appNotify('Gagal menyimpan pembayaran: '+(err.message||err),'error');})
+      .withSuccessHandler(function(res){appNotify((res&&res.message)||'Pembayaran berhasil disimpan.','success');loadHonorGuru();})
+      .simpanPembayaranHonorGuru({periode:bulan,nip:nip,tanggalDibayar:tanggal,keterangan:keterangan});
+  }
+  function bayarHonorMassalTerpilih() {
+    var nips=Array.prototype.slice.call(document.querySelectorAll('.honor-pilih-guru:checked')).map(function(x){return x.value;});
+    if(!nips.length){appNotify('Pilih minimal satu guru yang belum dibayar.','warning');return;}
+    var bulan=document.getElementById('honorBulan').value,tanggal=(document.getElementById('honorTanggalBayar')||{}).value||getLocalTodayStr();
+    var jumlah=nips.reduce(function(sum,nip){var x=(currentHonorData||[]).find(function(y){return String(y.nip)===String(nip);});return sum+(x?Number(x.totalHonor)||0:0);},0);
+    if(!window.confirm('Konfirmasi pembayaran massal untuk '+nips.length+' guru dengan total '+formatRupiah(jumlah)+' pada periode '+bulan+'?'))return;
+    var keterangan=window.prompt('Keterangan pembayaran massal (opsional):','')||'';
+    google.script.run.withFailureHandler(function(err){appNotify('Pembayaran massal gagal: '+(err.message||err),'error');})
+      .withSuccessHandler(function(res){appNotify((res&&res.message)||'Pembayaran massal selesai.','success');loadHonorGuru();})
+      .simpanPembayaranHonorMassal({periode:bulan,nips:nips,tanggalDibayar:tanggal,keterangan:keterangan});
+  }
+  function loadTeacherHonorHistory() {
+    var body=document.getElementById('teacherHonorHistoryBody');if(!body)return;
+    body.innerHTML='<tr><td colspan="4" class="text-center text-muted">Memuat riwayat pembayaran...</td></tr>';
+    google.script.run.withFailureHandler(function(err){body.innerHTML='<tr><td colspan="4" class="text-center text-danger">'+(err.message||err)+'</td></tr>';})
+      .withSuccessHandler(function(rows){rows=Array.isArray(rows)?rows:[];document.getElementById('teacherHonorHistoryCount').innerText=rows.length+' Pembayaran';
+        if(!rows.length){body.innerHTML='<tr><td colspan="4" class="text-center text-muted py-3">Belum ada riwayat pembayaran honor.</td></tr>';return;}
+        body.innerHTML=rows.map(function(x,i){var d=x.tanggalDibayar||'-';return '<tr><td class="fw-semibold">'+x.periode+'</td><td class="text-end fw-bold text-success">'+formatRupiah(x.total)+'</td><td>'+d+'</td><td class="text-center"><button class="btn btn-sm btn-outline-primary" type="button" onclick="lihatDetailRiwayatHonor('+i+')"><i class="bi bi-eye me-1"></i>Detail</button></td></tr>';}).join('');
+        window._teacherHonorHistoryRows=rows;
+      }).getRiwayatPembayaranHonorSaya();
+  }
+  function lihatDetailRiwayatHonor(index) {
+    var x=(window._teacherHonorHistoryRows||[])[index];if(!x)return;
+    var lines=[['Honor mengajar ('+x.jurnal+' jurnal × '+formatRupiah(x.tarif)+')',x.honorMengajar],['Transport ('+x.hariQR+' hari × '+formatRupiah(x.transportRate)+')',x.totalTransport],['Tunjangan jabatan',x.jabatan]];
+    var html='<div class="mb-3"><div class="small text-muted">Periode pembayaran</div><h5 class="fw-bold mb-0">'+x.periode+'</h5><div class="small text-muted">Dibayar '+(x.tanggalDibayar||'-')+'</div></div><div class="table-responsive"><table class="table table-sm"><tbody>'+lines.map(function(r){return '<tr><td>'+r[0]+'</td><td class="text-end">'+formatRupiah(r[1])+'</td></tr>';}).join('')+'<tr class="fw-bold table-light"><td>Total diterima</td><td class="text-end text-success">'+formatRupiah(x.total)+'</td></tr></tbody></table></div>'+(x.keterangan?'<div class="small text-muted">Keterangan: '+x.keterangan+'</div>':'');
+    document.getElementById('honorHistoryDetailBody').innerHTML=html;
+    var modal=bootstrap.Modal.getOrCreateInstance(document.getElementById('honorHistoryDetailModal'));modal.show();
+  }
+
+  // Ekspos eksplisit untuk tombol onclick pada tabel dan kartu Honor Guru.
+  window.konfirmasiBayarHonorGuru = konfirmasiBayarHonorGuru;
+  window.bayarHonorMassalTerpilih = bayarHonorMassalTerpilih;
+  window.lihatDetailRiwayatHonor = lihatDetailRiwayatHonor;
+  window.printHonorSlipByNip = printHonorSlipByNip;
+  window.printHonorSlips = printHonorSlips;
+
+  function exportPdfHonor() {
+    if (!currentHonorData || !currentHonorData.length) {
+      appNotify('Tidak ada data honor yang bisa di-export. Klik Hitung Honor terlebih dahulu.'); return;
+    }
+    var bulan = document.getElementById('honorBulan').value;
+    var rows = currentHonorData.map(function(item) {
+      var tarif = Number(item.tarif) || 0;
+      var transport = Number(item.transport) || 0, jabatan = Number(item.jabatan) || 0;
+      var kategori=item.kategoriHonor||'Pengajar';
+      return [item.nip, item.nama, kategori, item.kehadiran + ' jurnal', formatRupiah(tarif),
+        (Number(item.hariTransport) || 0) + ' hari', formatRupiah(transport), formatRupiah(jabatan),
+        formatRupiah((Number(item.kehadiran) || 0) * tarif + (Number(item.hariTransport) || 0) * transport + jabatan), ''];
+    });
+    generatePdfTable('Rekapitulasi Honor Guru - ' + bulan,
+      ['NIP', 'Nama Pegawai', 'Kategori', 'Jurnal Valid', 'Tarif/Jam', 'Hari QR', 'Tj Transport/Hari', 'Tj Jabatan/Bulan', 'Total Honor', 'Keterangan / Tanda Tangan'], rows);
+  }
+
+  // Antrean penyimpanan per siswa agar perubahan cepat Jam 1-4 tidak saling menimpa.
+  // Satu permintaan aktif per siswa; perubahan terbaru dikirim setelah permintaan sebelumnya selesai.
+  var absensiSaveQueues = Object.create(null);
+
+
+  // ==========================================
+  // ABSENSI PEMBIASAAN
+  // ==========================================
+  function todayLocalInput_(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  var pembiasaanRowsCache=[];
+
+  // Dropdown kelas dimuat melalui endpoint referensi khusus, bukan getMasterData().
+  // Dengan demikian izin menu Data Master tidak menjadi prasyarat modul absensi.
+  function loadAbsensiKelasOptions(){
+    google.script.run.withSuccessHandler(function(data){
+      var rows=data||[], current=document.getElementById('absensiSelectKelas').value;
+      var options='<option value="">-- Semua Kelas --</option>';
+      var allOptions='<option value="">-- Semua Kelas --</option>';
+      rows.sort(function(a,b){return String(a[1]||'').localeCompare(String(b[1]||''),'id',{numeric:true,sensitivity:'base'});});
+      rows.forEach(function(k){
+        var name=String(k[1]||'').trim(); if(!name)return;
+        var safe=escapeHtml(name);
+        options+='<option value="'+safe+'">'+safe+'</option>';
+        allOptions+='<option value="'+safe+'">'+safe+'</option>';
+      });
+      var sel=document.getElementById('absensiSelectKelas');
+      if(sel){sel.innerHTML=options;if(rows.some(function(k){return String(k[1]||'').trim()===current;}))sel.value=current;}
+      ['rekapHarianKelas','rekapBulananKelas'].forEach(function(id){
+        var el=document.getElementById(id), keep=el?el.value:'';
+        if(el){el.innerHTML=allOptions;if(rows.some(function(k){return String(k[1]||'').trim()===keep;}))el.value=keep;}
+      });
+      var dateEl=document.getElementById('absensiSelectTanggal');if(dateEl&&!dateEl.value)dateEl.value=todayLocalInput_();
+      loadAbsensiSiswa();
+    }).withFailureHandler(function(e){appNotify('Gagal memuat daftar kelas: '+(e.message||e));}).getDaftarKelasAbsensi();
+  }
+
+  function loadAbsensiPembiasaanPage(){
+    var date=document.getElementById('pembiasaanTanggal');
+    if(!date.value) date.value=todayLocalInput_();
+
+    // Endpoint V3 mengembalikan array baris kelas secara langsung:
+    // [[id, namaKelas, ...], ...]. Tetap dukung format object {kelas:[]} 
+    // agar kompatibel dengan deployment lama tanpa mengubah kontrak backend.
+    google.script.run.withSuccessHandler(function(data){
+      var sel=document.getElementById('pembiasaanKelas');
+      if(!sel) return;
+      var keep=sel.value;
+      var rows=Array.isArray(data) ? data : ((data && Array.isArray(data.kelas)) ? data.kelas : []);
+      rows.sort(function(a,b){var an=Array.isArray(a)?(a[1]||a[0]||''):(a.namaKelas||a.kelas||a.nama||'');var bn=Array.isArray(b)?(b[1]||b[0]||''):(b.namaKelas||b.kelas||b.nama||'');return String(an).localeCompare(String(bn),'id',{numeric:true,sensitivity:'base'});});
+      sel.innerHTML='<option value="">Semua Kelas</option>';
+      rows.forEach(function(k){
+        var name=String(Array.isArray(k) ? (k[1] || k[0] || '') : (k.namaKelas || k.kelas || k.nama || '')).trim();
+        if(!name) return;
+        var o=document.createElement('option');
+        o.value=name;
+        o.textContent=name;
+        sel.appendChild(o);
+      });
+      // Pertahankan kelas terpilih jika masih tersedia; selain itu gunakan Semua Kelas.
+      sel.value=rows.some(function(k){
+        return String(Array.isArray(k) ? (k[1] || k[0] || '') : (k.namaKelas || k.kelas || k.nama || '')).trim()===keep;
+      }) ? keep : '';
+      loadAbsensiPembiasaan();
+    }).withFailureHandler(function(e){
+      appNotify('Gagal memuat daftar kelas: '+(e && e.message ? e.message : e));
+    }).getDaftarKelasPembiasaan();
+
+  }
+  function loadAbsensiPembiasaan(){
+    var date=document.getElementById('pembiasaanTanggal').value||todayLocalInput_(), kelas=document.getElementById('pembiasaanKelas').value;
+    var body=document.getElementById('tblAbsensiPembiasaan');body.innerHTML='<tr><td colspan="5" class="text-center">Memuat data siswa...</td></tr>';
+    google.script.run.withSuccessHandler(function(list){
+      list=(list||[]).slice().sort(function(a,b){var c=String(a.kelas||'').localeCompare(String(b.kelas||''),'id',{numeric:true,sensitivity:'base'});return c||String(a.nama||'').localeCompare(String(b.nama||''),'id',{sensitivity:'base'});});
+      pembiasaanRowsCache=list;
+      if(!list||!list.length){body.innerHTML='<tr><td colspan="5" class="text-center text-muted">Tidak ada siswa pada kelas tersebut.</td></tr>';return;}
+      body.innerHTML=list.map(function(s){return '<tr data-nisn="'+escapeHtml(s.nisn)+'" data-nama="'+escapeHtml(s.nama)+'"><td>'+escapeHtml(s.nisn)+'</td><td>'+escapeHtml(s.nama)+'</td><td>'+escapeHtml(s.kelas)+'</td>'+['dhuha','dzuhur'].map(function(f){var value=s[f]||'';return '<td class="text-center"><button type="button" class="pb-switch" data-value="'+escapeHtml(value)+'" aria-label="Pilih '+f+'" onclick="geserStatusPembiasaan(this,\''+f+'\',event)" onpointerup="geserStatusPembiasaan(this,\''+f+'\',event)"><span class="pb-track"><span class="pb-label ya">Ya</span><span class="pb-label mid">·</span><span class="pb-label tidak">Tidak</span></span><span class="pb-knob"></span></button></td>';}).join('')+'</tr>';}).join('');
+    }).withFailureHandler(function(e){body.innerHTML='<tr><td colspan="5" class="text-danger text-center">'+escapeHtml(e.message||e)+'</td></tr>';}).getAbsensiPembiasaan(date,kelas);
+  }
+  function geserStatusPembiasaan(button,field,event){
+    var rect=button.getBoundingClientRect(),x=(event&&typeof event.clientX==='number'?event.clientX:(rect.left+rect.width/2))-rect.left;
+    var oldValue=button.dataset.value||'',nextValue=x<rect.width*.46?'Ya':(x>rect.width*.54?'Tidak':oldValue);
+    // Area tengah mempertahankan posisi netral/posisi sebelumnya; sisi kiri memilih Ya, sisi kanan memilih Tidak.
+    if(!nextValue||nextValue===oldValue)return;
+    var row=button.closest('tr'),nisn=row.dataset.nisn,cached=pembiasaanRowsCache.find(function(z){return String(z.nisn)===String(nisn);})||{};
+    var item={tanggal:document.getElementById('pembiasaanTanggal').value,nisn:nisn,dhuha:field==='dhuha'?nextValue:(cached.dhuha||''),dzuhur:field==='dzuhur'?nextValue:(cached.dzuhur||''),changedField:field};
+    button.disabled=true;button.dataset.value=nextValue;
+    google.script.run.withSuccessHandler(function(res){cached[field]=nextValue;button.dataset.value=nextValue;button.disabled=false;appNotify(res&&res.message?res.message:res);}).withFailureHandler(function(err){button.dataset.value=oldValue;button.disabled=false;appNotify('Gagal menyimpan: '+(err&&err.message?err.message:err),'error');}).simpanAbsensiPembiasaan(item);
+  }
+  function saveTemplatePembiasaan(){
+    google.script.run.withSuccessHandler(function(r){appNotify(r.message||'Format tersimpan.');}).withFailureHandler(function(e){appNotify(e.message||e);}).simpanTemplateAbsensiPembiasaan({dhuha:document.getElementById('pembiasaanTemplateDhuha').value,dzuhur:document.getElementById('pembiasaanTemplateDzuhur').value});
+  }
+  function rekapPembiasaan(mode){
+    var date=document.getElementById('pembiasaanTanggal').value||todayLocalInput_(), kelas=document.getElementById('pembiasaanKelas').value;
+    if(mode==='bulanan'){var bulan=date.substring(0,7);google.script.run.withSuccessHandler(function(list){var rows=(list||[]).map(function(s){return [s.nisn,s.nama,s.kelas,s.dhuhaYa,s.dhuhaTidak,s.dzuhurYa,s.dzuhurTidak];});generatePdfTable('Rekap Absensi Pembiasaan Bulanan - '+bulan,['NISN','Nama Siswa','Kelas','Dhuha Ya','Dhuha Tidak','Dzuhur Ya','Dzuhur Tidak'],rows);}).getRekapAbsensiPembiasaanBulanan(bulan,kelas);return;}
+    google.script.run.withSuccessHandler(function(list){var rows=(list||[]).map(function(s){return [s.nisn,s.nama,s.kelas,s.dhuha||'Belum diisi',s.dzuhur||'Belum diisi'];});generatePdfTable('Rekap Absensi Pembiasaan Harian - '+date,['NISN','Nama Siswa','Kelas','Sholat Dhuha','Sholat Dzuhur'],rows);}).getAbsensiPembiasaan(date,kelas);
+  }
+  function refreshStatistikPembiasaan(){
+    google.script.run.withSuccessHandler(function(s){if(!s)return;[['Dhuha','dhuha'],['TidakDhuha','tidakDhuha'],['Dzuhur','dzuhur'],['TidakDzuhur','tidakDzuhur']].forEach(function(pair){var key=pair[0],v=s[pair[1]]||{count:0,pct:0};var p=document.getElementById('pbPct'+key),b=document.getElementById('pbBar'+key),sub=document.getElementById('pbSub'+key);if(p)p.textContent=v.pct+'%';if(b)b.style.width=v.pct+'%';if(sub)sub.textContent=v.count+' dari '+(s.total||0)+' siswa';});}).getStatistikAbsensiPembiasaan(todayLocalInput_());
+  }
+
+  // ==========================================
+  // ABSENSI PELAJARAN & REKAPITULASI
+  // ==========================================
+  // Kelas visual status Absensi Pelajaran.
+  function getAbsensiPillClass(status) {
+    var s = String(status || 'Alpha').trim().toLowerCase();
+    if (s === 'alpha') return 'att-pill-alpha';
+    if (s === 'izin') return 'att-pill-izin';
+    if (s === 'sakit') return 'att-pill-sakit';
+    if (s === 'bolos') return 'att-pill-bolos';
+    if (s === 'hadir') return 'att-pill-hadir';
+    if (s === 'terlambat') return 'att-pill-terlambat';
+    return 'att-pill-alpha';
+  }
+
+  var absensiRenderToken = 0;
+  function loadAbsensiSiswa() {
+    var k = document.getElementById('absensiSelectKelas').value;
+    var t = document.getElementById('absensiSelectTanggal').value;
+    var tbody = document.getElementById('tblAbsensi');
+    var token = ++absensiRenderToken;
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted"><span class="spinner-border spinner-border-sm me-2"></span>Memuat data siswa... Mohon tunggu.</td></tr>';
+
+    google.script.run.withSuccessHandler(function(list) {
+      if(token !== absensiRenderToken) return; // Abaikan respons filter sebelumnya.
+      if (!list || list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Tidak ada data siswa untuk filter kelas ini.</td></tr>';
+        return;
+      }
+      list=(list||[]).slice().sort(function(a,b){var c=String(a.kelas||'').localeCompare(String(b.kelas||''),'id',{numeric:true,sensitivity:'base'});return c||String(a.nama||'').localeCompare(String(b.nama||''),'id',{sensitivity:'base'});});
+      // Render bertahap agar browser tidak membeku saat Semua Kelas berisi banyak siswa.
+      tbody.innerHTML = '';
+      var index=0, chunkSize=60;
+      function renderChunk(){
+        if(token !== absensiRenderToken) return;
+        var end=Math.min(index+chunkSize,list.length), html='';
+        for(;index<end;index++){
+          var s=list[index];
+          html += '<tr data-nisn="' + escapeHtml(s.nisn) + '" data-nama="' + escapeHtml(s.nama) + '" data-kelas="' + escapeHtml(s.kelas||'') + '">';
+          // Urutan kolom harus sama dengan header: Kelas, NISN, Nama Siswa.
+          html += '  <td>' + escapeHtml(s.kelas || '') + '</td><td>' + escapeHtml(s.nisn) + '</td><td>' + escapeHtml(s.nama) + '</td>';
+          ['jam1','jam2','jam3','jam4'].forEach(function(jam){
+            var status=String(s[jam]||'Alpha'), isChecked=['Hadir','Izin','Sakit','Terlambat'].indexOf(status)>=0;
+            html += '  <td class="text-center"><label class="att-pill-wrap" title="Klik untuk mengubah Hadir/Bolos"><input type="checkbox" title="'+escapeHtml(status)+'" data-status="'+escapeHtml(status)+'" onchange="onAbsensiJamChange(this)" class="form-check-input att-cb '+jam+'" '+(isChecked?'checked':'')+'><span class="status-label att-pill '+getAbsensiPillClass(status)+'">'+escapeHtml(status)+'</span></label></td>';
+          });
+          html += '</tr>';
+        }
+        tbody.insertAdjacentHTML('beforeend',html);
+        if(index<list.length) window.requestAnimationFrame(renderChunk);
+      }
+      renderChunk();
+    }).withFailureHandler(function(e){
+      if(token !== absensiRenderToken) return;
+      tbody.innerHTML='<tr><td colspan="7" class="text-center text-danger">Gagal memuat absensi: '+escapeHtml(e&&e.message?e.message:e)+'</td></tr>';
+      appNotify('Gagal memuat data Absensi Pelajaran. '+(e&&e.message?e.message:e));
+    }).getSiswaByKelas(k, t);
+  }
+
+  function onAbsensiJamChange(input) {
+    var status = input.checked ? 'Hadir' : 'Bolos';
+    input.dataset.status = status;
+    input.title = status;
+    var label = input.parentElement.querySelector('.status-label');
+    if (label) {
+      label.textContent = status;
+      label.className = 'status-label att-pill ' + getAbsensiPillClass(status);
+      label.title = 'Perubahan menunggu disimpan…';
+    }
+
+    var row = input.closest('tr[data-nisn]');
+    if (!row) return;
+    var tanggal = document.getElementById('absensiSelectTanggal').value;
+    var kelas = row.getAttribute('data-kelas') || document.getElementById('absensiSelectKelas').value;
+    var item = {
+      tanggal: tanggal,
+      kelas: kelas,
+      nisn: row.getAttribute('data-nisn'),
+      nama: row.getAttribute('data-nama')
+    };
+    ['jam1', 'jam2', 'jam3', 'jam4'].forEach(function(jam) {
+      var cb = row.querySelector('.' + jam);
+      item[jam] = cb ? (cb.dataset.status || (cb.checked ? 'Hadir' : 'Alpha')) : 'Alpha';
+    });
+
+    var key = [tanggal, kelas, item.nisn].join('|');
+    var queue = absensiSaveQueues[key] || (absensiSaveQueues[key] = {
+      timer: null, inFlight: false, latest: null, version: 0, savedVersion: 0
+    });
+    queue.latest = item;
+    queue.version++;
+    queue.row = row;
+    if (queue.timer) clearTimeout(queue.timer);
+    if (label) {
+      label.title = 'Perubahan menunggu disimpan…';
+    }
+    // Debounce singkat: gabungkan klik cepat, lalu simpan snapshot terbaru.
+    queue.timer = setTimeout(function() {
+      queue.timer = null;
+      kirimAbsensiTerbaru_(key);
+    }, 180);
+  }
+
+  function kirimAbsensiTerbaru_(key) {
+    var queue = absensiSaveQueues[key];
+    if (!queue || queue.inFlight || !queue.latest || queue.savedVersion === queue.version) return;
+    queue.inFlight = true;
+    var versionKirim = queue.version;
+    var snapshot = JSON.parse(JSON.stringify(queue.latest));
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        queue.inFlight = false;
+        if (res && res.__masdaRpcError) {
+          appNotify('Gagal menyimpan absensi ' + snapshot.nisn + ': ' + (res.message || 'Backend menolak penyimpanan.'), 'error');
+          return;
+        }
+        queue.savedVersion = versionKirim;
+        if (queue.row && queue.row.isConnected) {
+          var labels = queue.row.querySelectorAll('.status-label');
+          labels.forEach(function(el) { el.title = 'Tersimpan'; });
+        }
+        if (queue.savedVersion < queue.version) {
+          // Ada perubahan lebih baru saat request berjalan; simpan versi terbaru setelah ini selesai.
+          kirimAbsensiTerbaru_(key);
+        } else {
+          appNotify('Absensi ' + snapshot.nisn + ' tersimpan.','success');
+          refreshDashboard();
+        }
+      })
+      .withFailureHandler(function(e) {
+        queue.inFlight = false;
+        appNotify('Gagal menyimpan absensi ' + snapshot.nisn + ': ' +
+          (e && e.message ? e.message : e), 'error');
+        // Jangan menghapus snapshot terbaru. Klik berikutnya atau tombol Simpan dapat mengirim ulang.
+      })
+      .simpanAbsensi([snapshot], snapshot.tanggal);
+  }
+
+  function simpanAbsensiLengkap() {
+    var k=document.getElementById('absensiSelectKelas').value,t=document.getElementById('absensiSelectTanggal').value;
+    var rows=document.querySelectorAll('#tblAbsensi tr[data-nisn]'),list=[];
+    rows.forEach(function(r){
+      var item={tanggal:t,kelas:(r.getAttribute('data-kelas')||k),nisn:r.getAttribute('data-nisn'),nama:r.getAttribute('data-nama')};
+      ['jam1','jam2','jam3','jam4'].forEach(function(j){var cb=r.querySelector('.'+j);item[j]=cb ? (cb.dataset.status || (cb.checked?'Hadir':'Alpha')) : 'Alpha';});
+      list.push(item);
+    });
+    google.script.run.withSuccessHandler(function(res){appNotify(res,'success');refreshDashboard();})
+      .withFailureHandler(function(e){appNotify('Gagal menyimpan absensi: '+(e&&e.message?e.message:e),'error');}).simpanAbsensi(list,t);
+  }
+
+  function openModalRekapHarian() {
+    var input = document.getElementById('rekapHarianTanggal');
+    if (input && !input.value) { var now = new Date(); input.value = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0'); }
+    var tbody = document.getElementById('tblRekapHarian');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Memuat rekap...</td></tr>';
+    showModalSafe('modalRekapHarian');
+    fetchRekapHarian();
+  }
+
+  function fetchRekapHarian() {
+    var t = document.getElementById('rekapHarianTanggal').value;
+    var k = document.getElementById('rekapHarianKelas').value;
+    var tbody = document.getElementById('tblRekapHarian');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Memuat rekap...</td></tr>';
+    google.script.run.withSuccessHandler(function(res) {
+      res = res || {};
+      document.getElementById('rkHarianTotalJam').innerText = res.totalJam || 0;
+      document.getElementById('rkHarianTotalHadir').innerText = (res.totalHadir || 0) + ' (' + (res.pctHadir || 0) + '%)';
+      document.getElementById('rkHarianTotalBolos').innerText = (res.totalBolos || 0) + ' (' + (res.pctBolos || 0) + '%)';
+      if (!res.detail || !res.detail.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Tidak ada data absensi untuk filter ini</td></tr>';
+        return;
+      }
+      tbody.innerHTML = res.detail.map(function(d) {
+        return '<tr><td>' + escapeHtml(d.kelas || '') + '</td><td>' + escapeHtml(d.nisn || '') + '</td><td>' + escapeHtml(d.nama || '') + '</td><td>' + escapeHtml(d.jam1 || '-') + '</td><td>' + escapeHtml(d.jam2 || '-') + '</td><td>' + escapeHtml(d.jam3 || '-') + '</td><td>' + escapeHtml(d.jam4 || '-') + '</td></tr>';
+      }).join('');
+    }).withFailureHandler(function(err) {
+      tbody.innerHTML = '<tr><td colspan="7" class="text-center text-danger">Gagal memuat rekap: ' + escapeHtml(err && err.message ? err.message : err) + '</td></tr>';
+    }).getRekapAbsensiHarian(t, k);
+  }
+
+  function openModalRekapBulanan() {
+    var input = document.getElementById('rekapBulananMonth');
+    if (input && !input.value) { var now = new Date(); input.value = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0'); }
+    var tbody = document.getElementById('tblRekapBulananSummary');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Memuat rekap...</td></tr>';
+    showModalSafe('modalRekapBulanan');
+    fetchRekapBulanan();
+  }
+
+  function fetchRekapBulanan() {
+    var m = document.getElementById('rekapBulananMonth').value;
+    var k = document.getElementById('rekapBulananKelas').value;
+    var tbody = document.getElementById('tblRekapBulananSummary');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Memuat rekap...</td></tr>';
+    google.script.run.withSuccessHandler(function(res) {
+      res = res || {};
+      document.getElementById('rkBulananTotalJam').innerText = res.totalJam || 0;
+      document.getElementById('rkBulananPctHadir').innerText = (res.pctHadir || 0) + '% (' + (res.totalHadir || 0) + ')';
+      document.getElementById('rkBulananPctBolos').innerText = (res.pctBolos || 0) + '% (' + (res.totalBolos || 0) + ')';
+      if (!res.siswaBolosSummary || !res.siswaBolosSummary.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Tidak ada catatan siswa bolos pada bulan ini</td></tr>';
+        return;
+      }
+      tbody.innerHTML = res.siswaBolosSummary.map(function(s) {
+        return '<tr><td>' + escapeHtml(s.kelas || '') + '</td><td>' + escapeHtml(s.nisn || '') + '</td><td>' + escapeHtml(s.nama || '') + '</td><td class="text-danger fw-bold">' + escapeHtml(s.bolos || 0) + ' Jam</td></tr>';
+      }).join('');
+    }).withFailureHandler(function(err) {
+      tbody.innerHTML = '<tr><td colspan="4" class="text-center text-danger">Gagal memuat rekap: ' + escapeHtml(err && err.message ? err.message : err) + '</td></tr>';
+    }).getRekapAbsensiBulanan(m, k);
+  }
+
+  // ==========================================
+  // KESISWAAN V2
+  // ==========================================
+  var kesPortalCache = null;
+
+  // ================= BENDAHARA =================
+  var bendaharaRowsCache=[];
+  var bendaharaJenisCache=[];
+  function rupiahBendahara(v){return 'Rp '+(Number(v)||0).toLocaleString('id-ID');}
+  function isiSelectJenisBendahara(){
+    var filter=document.getElementById('bendaharaFilterJenis'),form=document.getElementById('bendJenisBaru');
+    var oldFilter=filter?filter.value:'',oldForm=form?form.value:'';
+    if(filter)filter.innerHTML='<option value="">Semua</option>'+bendaharaJenisCache.map(function(x){return '<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>';}).join('');
+    if(form)form.innerHTML='<option value="">-- Pilih Jenis Pembayaran --</option>'+bendaharaJenisCache.map(function(x){return '<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>';}).join('');
+    if(filter&&oldFilter)filter.value=oldFilter;if(form&&oldForm)form.value=oldForm;
+  }
+  function muatJenisPembayaranBendahara(callback){
+    google.script.run.withSuccessHandler(function(list){bendaharaJenisCache=Array.isArray(list)?list:[];isiSelectJenisBendahara();if(typeof callback==='function')callback();})
+      .withFailureHandler(function(e){appNotify('Gagal memuat jenis pembayaran: '+(e.message||e),'error');if(typeof callback==='function')callback();})
+      .getJenisPembayaranBendahara();
+  }
+  function initBendahara(){
+    google.script.run.withSuccessHandler(function(master){var rows=(master&&master.kelas)||[],opts='<option value="">Semua Kelas</option>';rows.forEach(function(r){var nm=String(r[1]||r[0]||'').trim();if(nm)opts+='<option value="'+escapeHtml(nm)+'">'+escapeHtml(nm)+'</option>';});['bendaharaFilterKelas','bendKelasBaru'].forEach(function(id){var el=document.getElementById(id);if(el){var keep=el.value;el.innerHTML=opts;el.value=keep;}});muatJenisPembayaranBendahara(loadBendahara);}).withFailureHandler(function(e){appNotify('Gagal memuat kelas: '+(e.message||e),'error');}).getMasterData();
+  }
+  var bendaharaDetailNisnAktif='';
+  function bendaharaGroupRows(rows){
+    var map={};(rows||[]).forEach(function(x){var key=String(x.nisn||'');if(!map[key])map[key]={nisn:x.nisn,nama:x.nama,kelas:x.kelas,rows:[]};map[key].rows.push(x);});
+    return Object.keys(map).map(function(k){var g=map[k];g.rows.sort(function(a,b){return String(a.jenis).localeCompare(String(b.jenis),'id');});g.total=g.rows.reduce(function(a,x){return a+(Number(x.nominal)||0);},0);g.dibayar=g.rows.reduce(function(a,x){return a+(Number(x.dibayar)||0);},0);g.sisa=Math.max(0,g.total-g.dibayar);g.status=g.total>0&&g.sisa<=0?'Lunas':'Belum Lunas';return g;}).sort(function(a,b){return String(a.nama).localeCompare(String(b.nama),'id');});
+  }
+  function bendaharaChip(text,cls){return '<span class="bend-value-chip '+cls+'">'+text+'</span>';}
+  function renderBendaharaSemua(body,groups){
+    var types=(bendaharaJenisCache||[]).slice();
+    (bendaharaRowsCache||[]).forEach(function(r){if(r.jenis&&types.indexOf(r.jenis)<0)types.push(r.jenis);});
+    types.sort(function(a,b){return String(a).localeCompare(String(b),'id');});
+    body.innerHTML=groups.map(function(g){
+      var feePills=types.map(function(j){var matches=g.rows.filter(function(r){return String(r.jenis)===String(j);});if(!matches.length)return '<span class="bend-fee-pill bend-fee-none"><i class="bi bi-dash-circle"></i>'+escapeHtml(j)+' · Belum ditagihkan</span>';return matches.map(function(x){var lunas=Number(x.dibayar)>=Number(x.nominal),tahun=x.tahunAjaran?' · '+escapeHtml(x.tahunAjaran):'';return '<span class="bend-fee-pill '+(lunas?'bend-fee-paid':'bend-fee-unpaid')+'"><i class="bi '+(lunas?'bi-check-circle-fill':'bi-x-circle-fill')+'"></i>'+escapeHtml(j)+tahun+'</span>';}).join('');}).join('');
+      return '<tr class="'+(g.status==='Lunas'?'bend-row-lunas':'bend-row-belum')+'"><td>'+escapeHtml(g.nisn)+'</td><td class="fw-semibold">'+escapeHtml(g.nama)+'</td><td>'+escapeHtml(g.kelas)+'</td><td><div class="bend-fee-list">'+(feePills||'<span class="text-muted small">Belum ada jenis pembayaran.</span>')+'</div></td><td>'+bendaharaChip(rupiahBendahara(g.total),'bend-chip-bill')+'</td><td>'+bendaharaChip(rupiahBendahara(g.dibayar),'bend-chip-paid')+'</td><td>'+bendaharaChip(rupiahBendahara(g.sisa),g.sisa>0?'bend-chip-balance':'bend-chip-zero')+'</td><td><span class="badge '+(g.status==='Lunas'?'text-bg-success':'text-bg-danger')+'">'+g.status+'</span></td><td class="no-print"><button class="btn btn-success btn-sm" data-nisn="'+escapeHtml(g.nisn)+'" onclick="bukaDetailBendahara(this)"><i class="bi bi-eye"></i> Detail</button> <button class="btn btn-outline-primary btn-sm" data-nisn="'+escapeHtml(g.nisn)+'" onclick="cetakKwitansiAdmin(this)"><i class="bi bi-printer"></i> Kwitansi</button></td></tr>';
+    }).join('');
+  }
+  function renderBendaharaSatuJenis(body,rows){
+    body.innerHTML=rows.map(function(x){var sisa=Math.max(0,x.nominal-x.dibayar);return '<tr><td>'+escapeHtml(x.nisn)+'</td><td>'+escapeHtml(x.nama)+'</td><td>'+escapeHtml(x.kelas)+'</td><td>'+bendaharaChip(escapeHtml(x.jenis),'bend-chip-type')+'</td><td>'+bendaharaChip(rupiahBendahara(x.nominal),'bend-chip-bill')+'</td><td>'+bendaharaChip(rupiahBendahara(x.dibayar),'bend-chip-paid')+'</td><td>'+bendaharaChip(rupiahBendahara(sisa),sisa>0?'bend-chip-balance':'bend-chip-zero')+'</td><td><span class="badge '+(x.status==='Lunas'?'text-bg-success':'text-bg-danger')+'">'+escapeHtml(x.status)+'</span></td><td class="no-print">'+(sisa>0?'<button class="btn btn-success btn-sm" data-id="'+escapeHtml(x.id)+'" data-sisa="'+sisa+'" onclick="catatBayarBendahara(this)"><i class="bi bi-cash"></i> Bayar</button>':'<span class="text-success small">Selesai</span>')+' <button class="btn btn-outline-primary btn-sm" data-nisn="'+escapeHtml(x.nisn)+'" onclick="cetakKwitansiAdmin(this)"><i class="bi bi-printer"></i></button></td></tr>';}).join('');
+  }
+  function loadBendaharaSiswa(){
+    var box=document.getElementById('bendSiswaCards');if(!box)return;box.innerHTML='<div class="col-12 text-center text-muted py-4">Memuat data pembayaran...</div>';
+    google.script.run.withSuccessHandler(function(r){
+      r=r||{};var siswa=r.siswa||{},rows=r.tagihan||[],hist=r.kwitansi||[];
+      document.getElementById('bendSiswaNama').textContent=siswa.nama||'Pembayaran Saya';document.getElementById('bendSiswaIdentitas').textContent='NISN '+(siswa.nisn||'')+' · Kelas '+(siswa.kelas||'');
+      var total=0,paid=0;rows.forEach(function(x){total+=Number(x.nominal)||0;paid+=Number(x.dibayar)||0;});
+      document.getElementById('bendSiswaTotal').textContent=rupiahBendahara(total);document.getElementById('bendSiswaDibayar').textContent=rupiahBendahara(paid);document.getElementById('bendSiswaSisa').textContent=rupiahBendahara(Math.max(0,total-paid));
+      if(!rows.length){box.innerHTML='<div class="col-12"><div class="alert alert-info mb-0">Belum ada tagihan pembayaran yang tercatat untuk akun Anda.</div></div>';}
+      else box.innerHTML=rows.map(function(x){var sisa=Math.max(0,Number(x.nominal)-Number(x.dibayar)),done=sisa<=0;return '<div class="col-12 col-md-6"><div class="card h-100 border-0 shadow-sm" style="border-radius:16px;border-left:5px solid '+(done?'#16a36a':'#e4a11b')+'!important"><div class="card-body"><div class="d-flex justify-content-between align-items-start gap-2"><div><div class="fw-bold text-dark">'+escapeHtml(x.jenis)+'</div><div class="small text-muted">Tahun ajaran '+escapeHtml(x.tahunAjaran||'-')+'</div></div><span class="badge '+(done?'text-bg-success':'text-bg-warning')+'">'+(done?'Lunas':'Belum Lunas')+'</span></div><div class="row g-2 mt-2"><div class="col-4"><small class="text-muted">Tagihan</small><div class="fw-semibold">'+rupiahBendahara(x.nominal)+'</div></div><div class="col-4"><small class="text-muted">Dibayar</small><div class="fw-semibold text-success">'+rupiahBendahara(x.dibayar)+'</div></div><div class="col-4"><small class="text-muted">Sisa</small><div class="fw-semibold '+(sisa?'text-danger':'text-success')+'">'+rupiahBendahara(sisa)+'</div></div></div></div></div></div>';}).join('');
+
+    }).withFailureHandler(function(e){box.innerHTML='<div class="col-12"><div class="alert alert-danger">'+escapeHtml(e.message||e)+'</div></div>';}).getBendaharaSaya(masdaGetSessionToken_());
+  }
+  function buatHtmlKwitansiBendahara_(r){
+    var esc=function(v){return escapeHtml(String(v==null?'':v));};
+    var rows=(r.tagihan||[]).map(function(x){return '<tr><td>'+esc(x.jenis)+'</td><td>'+esc(x.tahunAjaran||'-')+'</td><td class="num">'+rupiahBendahara(x.tagihan)+'</td><td class="num">'+rupiahBendahara(x.dibayar)+'</td><td class="num">'+rupiahBendahara(x.sisa)+'</td><td>'+esc(x.status)+'</td></tr>';}).join('');
+    var hist=(r.riwayat||[]).map(function(x){return '<tr><td>'+esc(x.tanggal)+'</td><td>'+esc(x.jenis)+'</td><td>'+esc(x.keterangan||'-')+'</td><td class="num">'+rupiahBendahara(x.nominal)+'</td></tr>';}).join('');
+    return '<!doctype html><html><head><meta charset="utf-8"><title>Kwitansi '+esc(r.nomor)+'</title><style>body{font:13px Arial,sans-serif;color:#17233b;padding:24px}.paper{max-width:850px;margin:auto;border:2px solid #1d4ed8;border-radius:12px;padding:24px}.head{text-align:center;border-bottom:2px solid #dbe5f5;padding-bottom:12px;margin-bottom:14px}.head h2{margin:0;color:#17336c}.muted{color:#64748b}.meta{display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;margin:14px 0}.summary{display:flex;gap:10px;margin:16px 0}.sum{flex:1;border:1px solid #dbe5f5;border-radius:8px;padding:10px}.sum b{display:block;font-size:16px;margin-top:4px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}th,td{border:1px solid #dbe3ef;padding:7px;text-align:left}th{background:#eaf1ff}.num{text-align:right;white-space:nowrap}.status{font-weight:bold;color:'+(r.status==='LUNAS'?'#087443':'#b45309')+'}.sign{display:flex;justify-content:space-between;margin-top:42px;text-align:center}.sign div{width:42%}@media print{body{padding:0}.paper{border:1px solid #333;border-radius:0}}</style></head><body><div class="paper"><div class="head"><h2>'+esc(r.namaMadrasah||'MAS Darul Amin')+'</h2><b>KWITANSI / REKAP PEMBAYARAN SISWA</b><div class="muted">Satu dokumen untuk seluruh jenis pembayaran siswa</div></div><div class="meta"><div><b>Nomor Kwitansi:</b> '+esc(r.nomor)+'</div><div><b>Tanggal Cetak:</b> '+esc(r.tanggalCetak)+'</div><div><b>Nama:</b> '+esc(r.nama)+'</div><div><b>NISN / Kelas:</b> '+esc(r.nisn)+' / '+esc(r.kelas)+'</div></div><div class="summary"><div class="sum">Total Tagihan<b>'+rupiahBendahara(r.totalTagihan)+'</b></div><div class="sum">Total Dibayar<b>'+rupiahBendahara(r.totalDibayar)+'</b></div><div class="sum">Sisa<b>'+rupiahBendahara(r.sisa)+'</b></div></div><div class="status">STATUS KESELURUHAN: '+esc(r.status)+'</div><h3>Rincian Jenis Pembayaran</h3><table><thead><tr><th>Jenis Pembayaran</th><th>Tahun Ajaran</th><th>Tagihan</th><th>Dibayar</th><th>Sisa</th><th>Status</th></tr></thead><tbody>'+(rows||'<tr><td colspan="6">Belum ada tagihan yang ditetapkan.</td></tr>')+'</tbody></table><h3>Riwayat Pembayaran Diterima</h3><table><thead><tr><th>Tanggal</th><th>Jenis Pembayaran</th><th>Keterangan</th><th>Nominal</th></tr></thead><tbody>'+(hist||'<tr><td colspan="4">Belum ada pembayaran yang diterima.</td></tr>')+'</tbody></table><p class="muted">Dokumen ini merangkum seluruh tagihan dan pembayaran siswa. Status BELUM LUNAS tetap dapat dicetak sebagai bukti rincian kewajiban pembayaran, bukan bukti penerimaan uang yang belum dibayarkan.</p><div class="sign"><div>Siswa / Wali<br><br><br>(........................)</div><div>Bendahara<br><br><br>(........................)</div></div></div><script>window.onload=function(){window.print();};<\/script></body></html>';
   }
   function cetakKwitansiSiswa(){
     var w=window.open('','_blank');if(!w){appNotify('Izinkan pop-up browser untuk mencetak kwitansi.','warning');return;}w.document.write('<p style="font:14px Arial;padding:24px">Menyiapkan kwitansi...</p>');
@@ -7905,7 +8347,7 @@ function loadRaportAbsensi(){var pid=document.getElementById('raportAbsPeriod').
 <script>
 // RAPORT V10: daftar siswa dan lembar cetak individual.
 var raportPrintCache=null;
-function openRaportCetak(){raportShowPage('cetak');}
+function openRaportCetak(){showRaportPanel('cetak');}
 function loadRaportCetak(){var b=document.getElementById('raportPrintBody');if(b)b.innerHTML='<tr><td colspan="5" class="text-center">Memuat periode dan kelas...</td></tr>';google.script.run.withSuccessHandler(function(r){if(!r||!r.success){appNotify('Gagal memuat pilihan cetak raport.','error');return;}var p=document.getElementById('raportPrintPeriod'),k=document.getElementById('raportPrintClass');p.innerHTML='<option value="">Pilih periode</option>'+(r.periode||[]).map(function(x){return '<option value="'+escapeHtml(x['ID Periode'])+'">'+escapeHtml(x['Tahun Ajaran']+' - '+x.Semester)+'</option>';}).join('');k.innerHTML='<option value="">Pilih kelas</option>'+(r.kelas||[]).map(function(x){return '<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.nama)+'</option>';}).join('');if(r.periode&&r.periode.length)p.value=r.periode[0]['ID Periode'];if(r.kelas&&r.kelas.length)k.value=r.kelas[0].id;}).withFailureHandler(function(e){b.innerHTML='<tr><td colspan="5" class="text-danger">'+escapeHtml(e.message||e)+'</td></tr>';}).getRaportCetakData({});}
 function loadRaportCetakData(){var pid=document.getElementById('raportPrintPeriod').value,kid=document.getElementById('raportPrintClass').value,b=document.getElementById('raportPrintBody');if(!pid||!kid){appNotify('Pilih periode dan kelas terlebih dahulu.','warning');return;}b.innerHTML='<tr><td colspan="5" class="text-center">Memuat daftar siswa...</td></tr>';google.script.run.withSuccessHandler(function(r){raportPrintCache=r;b.innerHTML=(r.siswa||[]).map(function(st,i){return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(st[0])+'</td><td>'+escapeHtml(st[1])+'</td><td>'+escapeHtml(r.kelas.nama)+'</td><td><button class="btn btn-primary btn-sm" onclick="printRaportSiswa('+i+')"><i class="bi bi-printer me-1"></i>Cetak</button></td></tr>';}).join('')||'<tr><td colspan="5" class="text-center text-muted">Tidak ada siswa pada kelas ini.</td></tr>';}).withFailureHandler(function(e){b.innerHTML='<tr><td colspan="5" class="text-danger">'+escapeHtml(e.message||e)+'</td></tr>';}).getRaportCetakData({idPeriode:pid,idKelas:kid});}
 function printRaportSiswa(index){var c=raportPrintCache;if(!c)return;var st=c.siswa[index];if(!st)return;var nisn=String(st[0]||''),nilai=(c.nilai||[]).filter(function(x){return String(x.NISN)===nisn;}),vok=(c.vokasi||[]).filter(function(x){return String(x.NISN)===nisn;}),abs=(c.absensi||[]).find(function(x){return String(x.nisn)===nisn;})||{},note=(c.catatan||[]).find(function(x){return String(x.NISN)===nisn;})||{};var byMapel={};nilai.forEach(function(x){byMapel[x['Nama Mata Pelajaran']||x['Nama Mapel']||'Mata Pelajaran']=x;});var rows=Object.keys(byMapel).map(function(n,i){var x=byMapel[n];return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(n)+'</td><td class="center">'+escapeHtml(x.Nilai||'')+'</td><td>'+escapeHtml(x.Predikat||'')+'</td><td>'+escapeHtml(x.Deskripsi||x['Deskripsi Nilai']||'')+'</td></tr>';}).join('');var vr=vok.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x['Nama Vokasi'])+'</td><td class="center">'+escapeHtml(x.Nilai)+'</td><td>'+escapeHtml(x.Deskripsi||'')+'</td></tr>';}).join('');var w=window.open('','_blank');if(!w){appNotify('Izinkan pop-up browser untuk mencetak raport.','warning');return;}var html='<!doctype html><html><head><meta charset="utf-8"><title>Raport '+escapeHtml(st[1])+'</title><style>body{font:12px Arial,sans-serif;color:#111;margin:22mm 18mm}h2,h3,p{text-align:center;margin:3px}h2{font-size:17px}h3{font-size:14px}.line{border-top:3px double #111;margin:12px 0}table{width:100%;border-collapse:collapse;margin:8px 0 16px}th,td{border:1px solid #333;padding:6px;vertical-align:top}th{background:#f0f0f0}.center{text-align:center}.identity{width:100%}.identity td{border:0;padding:3px}.sign{display:flex;justify-content:space-between;margin-top:55px}.sign div{width:40%;text-align:center}@media print{body{margin:15mm}}</style></head><body><h2>RAPOR PESERTA DIDIK</h2><h3>'+escapeHtml(c.identitasSekolah.nama||'MADRASAH')+'</h3><p>Tahun Ajaran '+escapeHtml(c.periode['Tahun Ajaran'])+' — Semester '+escapeHtml(c.periode.Semester)+'</p><div class="line"></div><table class="identity"><tr><td width="22%">Nama Peserta Didik</td><td>: <b>'+escapeHtml(st[1])+'</b></td><td width="18%">Kelas</td><td>: '+escapeHtml(c.kelas.nama)+'</td></tr><tr><td>NISN</td><td>: '+escapeHtml(nisn)+'</td><td>Tahun Ajaran</td><td>: '+escapeHtml(c.periode['Tahun Ajaran'])+'</td></tr></table><h3>CAPAIAN HASIL BELAJAR</h3><table><thead><tr><th>No</th><th>Mata Pelajaran</th><th>Nilai</th><th>Predikat</th><th>Deskripsi</th></tr></thead><tbody>'+rows+'</tbody></table><h3>CAPAIAN VOKASI</h3><table><thead><tr><th>No</th><th>Jenis Vokasi</th><th>Nilai</th><th>Deskripsi</th></tr></thead><tbody>'+vr+'</tbody></table><h3>REKAP KEHADIRAN</h3><table><tr><th>Sakit</th><th>Izin</th><th>Tanpa Keterangan (Alpha)</th></tr><tr><td class="center">'+(abs.sakit||0)+'</td><td class="center">'+(abs.izin||0)+'</td><td class="center">'+(abs.alpha||0)+'</td></tr></table><h3>CATATAN WALI KELAS</h3><p style="text-align:left;min-height:65px;border:1px solid #333;padding:10px">'+escapeHtml(note.Catatan||'')+'</p><div class="sign"><div>Mengetahui,<br>Kepala Madrasah<br><br><br><br>(................................)</div><div>Wali Kelas<br><br><br><br>(................................)</div></div><script>window.onload=function(){window.print();};<\/script></body></html>';w.document.open();w.document.write(html);w.document.close();}
@@ -7924,7 +8366,7 @@ function renderRaportSaya(r){var out=document.getElementById('studentRaportResul
 
 <script>
 var raportNoteCache=null;
-function openRaportCatatanWali(){raportShowPage('catatan');}
+function openRaportCatatanWali(){showRaportPanel('catatan');}
 function loadRaportCatatanWali(){var body=document.getElementById('raportNoteBody');body.innerHTML='<tr><td colspan="5" class="text-center">Memuat...</td></tr>';google.script.run.withSuccessHandler(function(r){if(!r||!r.success){appNotify('Gagal memuat catatan wali kelas.','error');return;}raportNoteCache=r;var p=document.getElementById('raportNotePeriod'),k=document.getElementById('raportNoteClass');p.innerHTML='<option value="">Pilih periode</option>'+(r.periode||[]).map(function(x){return '<option value="'+escapeHtml(x['ID Periode'])+'">'+escapeHtml(x['Tahun Ajaran']+' - '+x.Semester)+'</option>';}).join('');k.innerHTML='<option value="">Pilih kelas</option>'+(r.kelas||[]).map(function(x){return '<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.nama)+'</option>';}).join('');if(r.periode&&r.periode.length)p.value=r.periode[0]['ID Periode'];if(r.kelas&&r.kelas.length)k.value=r.kelas[0].id;raportNoteRender();}).withFailureHandler(function(e){body.innerHTML='<tr><td colspan="5" class="text-danger">'+escapeHtml(e.message||e)+'</td></tr>';}).getRaportCatatanWaliData({});}
 function raportNoteRender(){var c=raportNoteCache;if(!c)return;var pid=document.getElementById('raportNotePeriod').value,kid=document.getElementById('raportNoteClass').value,cl=(c.kelas||[]).find(function(x){return x.id===kid;}),ss=(c.siswa||[]).filter(function(x){return cl&&(String(x[2]||'').trim()===cl.nama||String(x[2]||'').trim()===kid);}),sel=document.getElementById('raportNoteStudent');sel.innerHTML='<option value="">Pilih siswa</option>'+ss.map(function(x){return '<option value="'+escapeHtml(x[0])+'">'+escapeHtml(x[1])+'</option>';}).join('');var notes=(c.catatan||[]).filter(function(x){return x['ID Periode']===pid&&x['ID Kelas']===kid;});document.getElementById('raportNoteBody').innerHTML=notes.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x['Nama Siswa'])+'</td><td>'+escapeHtml(x.Catatan)+'</td><td>'+escapeHtml(x['Diubah Pada'])+'</td><td><button class="btn btn-sm btn-outline-primary" data-nisn="'+escapeHtml(x.NISN)+'" onclick="raportNoteEdit(this.dataset.nisn)">Edit</button></td></tr>';}).join('')||'<tr><td colspan="5" class="text-center text-muted">Belum ada catatan.</td></tr>';sel.onchange=function(){var x=notes.find(function(n){return n.NISN===sel.value;});document.getElementById('raportNoteText').value=x?x.Catatan:'';};}
 function raportNoteEdit(n){document.getElementById('raportNoteStudent').value=n;document.getElementById('raportNoteStudent').dispatchEvent(new Event('change'));}
